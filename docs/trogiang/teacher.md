@@ -1278,13 +1278,7 @@ Khi điểm đã chốt, bấm **Đẩy điểm lên IU** để đồng bộ san
 Hệ thống kiểm tra trạng thái IU trước khi đẩy. Nếu tổng trọng số điểm giữa kỳ chưa đủ 100% hoặc thiếu dữ liệu, việc đẩy sẽ thất bại kèm thông báo lý do.
 :::
 
-![Quy trình chốt điểm một lớp từ đầu tới cuối](/img/GV_img/GV_quy_trinh_diem.gif)
-
-<p style={{ textAlign: 'center' }}>
-  <em>Quy trình chốt điểm một lớp từ đầu tới cuối.</em>
-</p>
-
-{/* 🎥 CẦN QUAY — VIDEO DUY NHẤT CỦA TÀI LIỆU GIẢNG VIÊN. Quay trọn quy trình chốt điểm một lớp: Cấu hình bài giảng tính điểm tự học, Cấu hình điểm, Cấu hình điểm giữa kỳ, Cấu hình điểm cuối kỳ, Đẩy điểm lên IU. Xuất ra GIF, khoảng 45-60 giây. */}
+Thực hiện lần lượt các cấu hình điểm ở trên trước khi đẩy điểm lên IU.
 
 </Draft>
 

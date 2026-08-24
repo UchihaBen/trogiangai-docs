@@ -244,27 +244,6 @@ Dưới mỗi câu trả lời của AI có phần **chấm sao**. Nếu câu tr
 
 Sau khi giảng viên xử lý, phản hồi hiện nhãn **Đã xử lý**. Nếu giảng viên có viết lại câu trả lời đúng, bạn sẽ thấy **bản do giảng viên viết**, và vẫn xem lại được bản gốc của AI để so sánh.
 
-#### Luyện tập với AI theo từng slide
-
-Ngoài câu hỏi bắt buộc để qua slide, mỗi slide còn có thẻ **Bài luyện tập** — AI sinh câu hỏi từ chính nội dung slide đó để bạn tự ôn.
-
-1. Mở thẻ **Bài luyện tập** của slide.
-2. Chọn **Số câu hỏi** muốn làm.
-3. Bấm **Luyện tập với AI** — AI phân tích nội dung bài học và sinh câu hỏi.
-4. Làm bài, xem đáp án và **Giải thích** cho từng câu.
-
-:::note
-Điểm luyện tập này **không tính vào điểm học phần**. Cứ làm đi làm lại thoải mái.
-:::
-
-![Thẻ Bài luyện tập của một slide](/img/SV_img/SV_luyentap_slide.png)
-
-<p style={{ textAlign: 'center' }}>
-  <em>Thẻ Bài luyện tập của một slide.</em>
-</p>
-
-{/* 📸 CẦN CHỤP — Chụp thẻ "Bài luyện tập" với ô chọn Số câu hỏi và nút "Luyện tập với AI". */}
-
 #### Video trong bài giảng
 
 Một số slide có gắn video. Trình phát có nút **Lùi 10s**, **Tới 10s** và **Phóng to**.

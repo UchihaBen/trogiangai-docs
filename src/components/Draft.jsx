@@ -9,7 +9,7 @@ import React from 'react';
    👉 RÀ SOÁT XONG, CHỈ CẦN ĐỔI DÒNG DƯỚI THÀNH  false
       => toàn bộ chữ trở lại màu bình thường, nội dung giữ nguyên.
    ═══════════════════════════════════════════════════════════════════════ */
-export const HIGHLIGHT_DRAFT = true;
+export const HIGHLIGHT_DRAFT = false;
 
 export default function Draft({ children }) {
   return <div className={HIGHLIGHT_DRAFT ? 'draft-new' : undefined}>{children}</div>;

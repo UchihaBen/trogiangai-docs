@@ -9,14 +9,6 @@ Như một "giảng viên ảo", hệ thống hỗ trợ sinh viên tự học t
 
 Giao diện hệ thống gồm: Vùng hiển thị chính, thanh ngang tác vụ và menu các tabs.
 
-<Draft>
-
-Hệ thống có các loại tài khoản: **Quản trị viên (Admin)**, **Giảng viên**, **Sinh viên**, và hai vai trò quản lý là **Trưởng khoa** và **Giám đốc chương trình đào tạo**.
-
-Tài liệu này tập trung vào hai đối tượng sử dụng chính là **Giảng viên** và **Sinh viên**.
-
-</Draft>
-
 :::info
 
 Hướng dẫn truy cập:
