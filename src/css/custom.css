@@ -40,3 +40,19 @@
   background-color: #f1f8ff;
   font-weight: 500;
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   TÔ MÀU BẢN NHÁP (đợt cập nhật 08/2026)
+   Muốn tắt màu: mở src/components/Draft.jsx, đổi HIGHLIGHT_DRAFT = false.
+   Hoặc xoá nguyên khối CSS này.
+   ═══════════════════════════════════════════════════════════════════════ */
+.draft-new,
+.draft-new * {
+  color: #b45309 !important;
+}
+
+[data-theme='dark'] .draft-new,
+[data-theme='dark'] .draft-new * {
+  color: #fbbf24 !important;
+}
