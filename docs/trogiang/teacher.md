@@ -4,441 +4,411 @@ sidebar_position: 3
 # Chức năng của Giảng viên
 
 import GoalBox from '@site/src/components/GoalBox';
-import Draft, {D} from '@site/src/components/Draft';
 
 <GoalBox>
 Hệ thống Trợ giảng AI được thiết kế để **hỗ trợ Giảng viên nâng cao hiệu quả giảng dạy mà không tăng thêm gánh nặng thao tác**, với các chức năng thiết thực như:
-  - **Tổ chức dạy học linh hoạt, hiệu quả:**
-    - Dễ dàng upload hoặc nhúng tài liệu bài giảng (Docx, PDF, Markdown)
-    - Giao bài học trước để sinh viên tự học – thời gian trên lớp tập trung giải đáp, thảo luận, và luyện tập nâng cao
-    - Dashboard tổng quan giúp nắm bắt tình hình lớp học trước buổi dạy
-  - **Tạo hoạt động giảng dạy tương tác ngay tại lớp:**
-    - Tạo nhanh bài kiểm tra hoặc hoạt động học tập thông qua Trợ giảng AI
-    - Hỗ trợ tạo câu hỏi đa dạng, phù hợp trình độ và mục tiêu bài học
-  - **Tái sử dụng và điều chỉnh học liệu linh hoạt:**
-    - Lưu trữ và nhân bản bài giảng, học liệu, trợ giảng AI từ các học kỳ trước
-    - Dễ dàng chỉnh sửa và áp dụng lại cho lớp học mới mà không cần soạn từ đầu
-  - **Hợp tác và chia sẻ giữa giảng viên:**
-    - Có không gian chia sẻ học liệu, bài giảng, và kinh nghiệm giảng dạy giữa các giảng viên cùng bộ môn hoặc liên ngành
+  - **Soạn nội dung nhanh với AI:** tải slide lên là có bài giảng AI kèm câu hỏi; tải tài liệu lên là có giáo trình tương tác; AI sinh đề kiểm tra và chấm tự động.
+  - **Tổ chức dạy học linh hoạt:** giao bài học trước để sinh viên tự học, thời gian trên lớp tập trung giải đáp, thảo luận, luyện tập nâng cao. Hỗ trợ cả bài giảng Blended xuất từ iSpring.
+  - **Tương tác ngay tại lớp:** gọi cả lớp trả lời câu hỏi trên điện thoại, chấm và thống kê tức thì.
+  - **Theo dõi và chấm điểm tập trung:** tiến độ tự học, điểm chuyên cần, bài tập, dự án nhóm, đẩy điểm lên IU.
+  - **Tái sử dụng học liệu:** trợ giảng, bài giảng, đề thi dùng lại được cho các lớp và học kỳ sau.
 </GoalBox>
 
-:::info
+:::info Ba nhóm quyền của giảng viên
 
-Tài khoản Giảng viên được thiết kế để hỗ trợ giảng viên trong việc quản lý lớp học và trợ lý tương ứng mà họ phụ trách. Các tính năng bao gồm:
+| Nhóm quyền | Được làm gì |
+|---|---|
+| **Trưởng nhóm học phần** | Giảng viên được quản trị viên thêm vào danh sách người được sửa của học phần. Tạo, sửa, xóa trợ giảng và mọi nội dung của học phần: bài giảng AI, tài liệu HT, bài giảng Blended, bài tập AI, bài tập. |
+| **Giảng viên giảng dạy** | Giảng viên dạy một lớp học phần. Đặt deadline cho lớp mình, gán đề bài tập cho lớp, chấm bài, quản lý điểm, gửi thông báo, gọi trả lời trên lớp. |
+| **Giám sát** | Được gán theo dõi một lớp nhưng không dạy. Xem được nội dung, deadline, bài nộp và điểm của lớp nhưng **không sửa, không chấm**. Lớp đó hiện nhãn **Giám sát** trong danh sách lớp. |
 
-- **Quản lý Học phần**
-- **Quản lý Lớp học**
-- **Phân tích**
-
-**Lưu ý**
-
-Tài khoản giảng viên gồm có 2 nhóm phân quyền là <D>**Trưởng nhóm học phần**</D> và **Giáo viên giảng dạy**. Trong đó:
-- <D>**Trưởng nhóm học phần**</D>: có quyền chỉnh sửa các học phần mình được phân quyền chỉnh sửa, được phép thêm, sửa, xóa các học phần và trợ giảng thuộc học phần đó.
-- **Giáo viên giảng dạy**: giáo viên giảng dạy được thiết lập giờ học tập cho các bài giảng và các học phần mình được phân quyền, gồm có thiết lập deadline cho toàn bộ học phần và cho từng trợ giảng, với hai điều kiện bắt buộc là: giảng viên phải được phân quyền để thiết lập và thứ hai là lớp học mà giảng viên muốn thiết lập deadline phải tham gia vào học phần đó.
+Một giảng viên có thể vừa là trưởng nhóm học phần, vừa dạy một số lớp, vừa giám sát lớp khác. Mục 2 dành cho trưởng nhóm học phần, mục 3 trở đi dành cho giảng viên giảng dạy.
 
 :::
 
-## 1. Giới thiệu phần chung
+## 1. Giới thiệu chung
 
-Giảng viên truy cập vào hệ thống sẽ thấy danh sách các **`Học phần`** được phân công. Tại đây có thể tìm kiếm chương trình đào tạo, lọc theo học kỳ.
-
-![Giao diện danh sách Học phần](/img/GV_img/GV_dshocphan.png)
-
-<p style={{ textAlign: 'center' }}>
-  <em>Giao diện danh sách Học phần.</em>
-</p>
-
-Giảng viên có thể xem danh sách các **`Trợ giảng`** có trong học phần và tìm kiếm thông tin **`Trợ giảng`** theo tên.
-
-![Giao diện quản trị danh sách Trợ giảng](/img/GV_img/GV_dstrogiang.png)
-
-<p style={{ textAlign: 'center' }}>
-  <em>Giao diện quản trị danh sách Trợ giảng.</em>
-</p>
-
-Khi truy cập vào chi tiết một Học phần và chọn một Trợ giảng cụ thể, giao diện sẽ hiển thị 4 nút chức năng chính phục vụ cho việc dạy và học:
-
-![Thẻ trợ giảng sau khi tạo thành công](/img/GV_img/kiemtrathongtin.png)
-
-<p style={{ textAlign: 'center' }}>
-  <em>Thẻ trợ giảng với 4 nút chức năng: Bài giảng AI, Bài tập AI, Bài tập, Bài đọc thêm.</em>
-</p>
-
-1.  **Bài giảng AI:** Chứa slide bài giảng, nội dung tóm tắt và câu hỏi tương tác.
-![Slide bài giảng AI](/img/GV_img/GV_slide.png)
-
-<p style={{ textAlign: 'center' }}>
-  <em>Slide bài giảng AI.</em>
-</p>
-
-![Câu hỏi cho từng slide](/img/GV_img/GV_cauhoislide.png)
-
-<p style={{ textAlign: 'center' }}>
-  <em>Câu hỏi cho từng slide.</em>
-</p>
-
-2.  **Bài tập AI:** Bộ đề do AI tự sinh từ học liệu, chấm điểm tự động.
-
-3.  **Bài tập:** Bài tập thủ công do giảng viên tự ra đề, sinh viên nộp file, giảng viên chấm tay.
-
-4.  **Bài đọc thêm:** Tài liệu dạng văn bản để sinh viên đọc thêm.
-
-![Giao diện sau khi click chọn nút bài tập](/img/GV_img/GV_baitapmoi.png)
-
-<p style={{ textAlign: 'center' }}>
-  <em>Giao diện sau khi click chọn nút bài tập (click chọn bắt đầu làm bài để kiểm tra bài tập vừa tạo).</em>
-</p>
-
-![Phần câu hỏi bài tập](/img/GV_img/GV_checkbaitap.png)
-
-<p style={{ textAlign: 'center' }}>
-  <em>Phần câu hỏi bài tập vừa tạo với số câu hỏi và ngôn ngữ đã được chọn từ trước.</em>
-</p>
-
-<Draft>
-
-### 1.1. Bản đồ menu của Giảng viên
+### 1.1. Menu của Giảng viên
 
 Sau khi đăng nhập, thanh menu bên trái có **5 mục**:
 
 | Mục menu | Dùng để làm gì |
 |---|---|
-| **Học phần** | Vào học phần được phân công, quản lý trợ giảng, bài giảng, bài tập |
+| **Học phần** | Vào học phần được phân công, quản lý trợ giảng và nội dung |
 | **Điểm số** | Bảng điểm lớp học phần, cấu hình cột điểm, đẩy điểm lên IU |
-| **Lớp học phần** | Danh sách lớp, thành viên và **Nhóm dự án** |
-| **Phản hồi** | Gồm 2 mục con: *Phản hồi Chat AI* và *Phản hồi trợ giảng* |
-| **Phân tích** | Biểu đồ tổng hợp theo khoa/ngành/CTĐT/lớp |
+| **Lớp học phần** | Danh sách lớp, thành viên, điểm và **Dự án nhóm** |
+| **Phản hồi** | 4 mục con: *Phản hồi Chat AI*, *Phản hồi trợ giảng*, *Thông báo cho sinh viên*, *Báo lỗi câu hỏi* |
+| **Phân tích** | Biểu đồ tổng hợp |
 
-### 1.2. Các mục bên trong một Học phần
-
-Khi mở một học phần, thanh bên trái đổi thành danh sách chức năng của riêng học phần đó:
-
-- **Trợ giảng** — danh sách trợ giảng (bài giảng AI, bài đọc, bài tập)
-- **Lớp học phần** — các lớp đang học học phần này
-- **Giám sát** — bảng chi tiết tiến độ, điểm, trạng thái làm bài từng sinh viên
-- **Phân tích** — biểu đồ tổng quan học phần
-- **Phản hồi** — *Phản hồi Chat AI* và *Phản hồi trợ giảng*, lọc sẵn theo học phần
-- **Học liệu gốc** — file tài liệu giảng viên tải lên
-- **Học liệu AI** — nội dung do AI sinh ra từ học liệu gốc
-
-:::note
-Bốn nút *Bài giảng AI / Bài tập AI / Bài tập / Bài đọc thêm* nói ở trên nằm **bên trong từng trợ giảng**, còn danh sách này là menu của cả học phần.
-:::
-
-![Giao diện bên trong một Học phần với menu chức năng bên trái](/img/GV_img/GV_menu_hocphan.png)
+![Danh sách Học phần của giảng viên](/img/GV_img/v2_ds_hocphan.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện bên trong một Học phần với menu chức năng bên trái.</em>
+  <em>Danh sách Học phần. Mỗi thẻ ghi mã học phần, học kỳ, số trợ giảng và số học liệu AI.</em>
 </p>
 
-### 1.3. Các thẻ bên trong một Lớp học phần
+### 1.2. Bên trong một Học phần
 
-Mở **Lớp học phần** → chọn một lớp, sẽ có 4 thẻ:
+Bấm vào một học phần để mở. Menu bên trái đổi thành:
 
-| Thẻ | Nội dung |
+| Mục | Nội dung |
+|---|---|
+| **Trợ giảng** | Danh sách trợ giảng, nhóm theo **chương** |
+| **Lớp học phần** | Các lớp của học phần mà giảng viên dạy hoặc giám sát |
+| **Giám sát** | Bảng chi tiết tiến độ, điểm, trạng thái làm bài từng sinh viên |
+| **Học liệu** | **Học liệu gốc** (file tải lên) và **Học liệu AI** (nội dung AI trích từ học liệu gốc) |
+| **Phân tích** | Biểu đồ tổng quan học phần |
+
+Thanh trên cùng có ô tìm kiếm, bộ lọc **năm học / kỳ / đợt**, và:
+
+- Với trưởng nhóm học phần: nút **Quản lý chương** và **Tạo mới** (tạo trợ giảng).
+- Với giảng viên giảng dạy: nút **Thiết lập** (thời gian đợt học, xem mục 3.1).
+
+![Học phần nhìn từ giảng viên giảng dạy](/img/GV_img/v2_hocphan_gv.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Học phần nhìn từ giảng viên giảng dạy: nút Thiết lập ở góc trên, biểu tượng đồng hồ (deadline) trên từng trợ giảng.</em>
+</p>
+
+### 1.3. Thẻ trợ giảng
+
+Mỗi trợ giảng là một thẻ, có tối đa **5 nút nội dung**. Nút chỉ hiện khi trợ giảng đã có loại nội dung đó.
+
+| Nút | Nội dung |
+|---|---|
+| **Bài giảng AI** | Slide bài giảng, nội dung giải thích AI viết cho từng slide, câu hỏi theo slide |
+| **Blended Learning** | Bài giảng tương tác xuất từ iSpring (HTML5) |
+| **Bài tập AI** | Đề kiểm tra do AI sinh từ học liệu, chấm tự động |
+| **Bài tập** | Bài tập tự luận/nộp file do giảng viên ra đề và chấm tay |
+| **Tài liệu HT** | Tài liệu học tập: giáo trình tương tác do AI soạn, hoặc tài liệu Markdown |
+
+Ở góc phải thẻ:
+
+- **Công tắc bật/tắt** (trưởng nhóm học phần): bật thì sinh viên mới thấy trợ giảng.
+- Nút **…**: **Chỉnh sửa** / **Xóa** (trưởng nhóm học phần).
+- Biểu tượng **đồng hồ**: đặt deadline cho lớp (giảng viên giảng dạy).
+
+![Thẻ trợ giảng](/img/GV_img/v2_the_trogiang.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Các trợ giảng nhóm theo chương, mỗi thẻ có các nút nội dung và công tắc bật/tắt.</em>
+</p>
+
+### 1.4. Bên trong một Lớp học phần
+
+Mở menu **Lớp học phần** → chọn một lớp. Lớp có 4 mục:
+
+| Mục | Nội dung |
 |---|---|
 | **Phân tích** | Biểu đồ của riêng lớp đó |
 | **Thành viên** | Danh sách sinh viên trong lớp |
 | **Điểm** | Bảng điểm của lớp |
-| **Nhóm dự án** | Chia nhóm, giao đề tài, chấm điểm dự án |
+| **Dự án nhóm** | Chia nhóm, đề tài, chấm điểm dự án, gửi danh sách đề tài cho Phòng khảo thí |
 
-</Draft>
+![Danh sách lớp học phần của giảng viên](/img/GV_img/v2_ds_lop.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Danh sách lớp trong học phần. Lớp mà giảng viên chỉ giám sát có nhãn Giám sát.</em>
+</p>
 
 ---
 
-## 2. <D>Trưởng nhóm học phần</D>
+## 2. Trưởng nhóm học phần: xây dựng nội dung
 
-Phân hệ này dành cho việc xây dựng nội dung, cấu hình trợ giảng và chuẩn bị học liệu trước khi lớp học bắt đầu.
+Phần này dành cho việc tạo trợ giảng và soạn nội dung trước khi lớp học bắt đầu.
 
-### 2.1. Tạo Trợ giảng
-Để tạo một trợ giảng mới, giảng viên thực hiện cấu hình các thông tin chi tiết như sau:
+:::caution Quy tắc an toàn khi soạn nội dung
+Trợ giảng mới tạo luôn ở trạng thái **tắt**. Khi bật công tắc, sinh viên của **tất cả các lớp** trong học phần đều thấy trợ giảng. Hãy soạn và kiểm tra xong toàn bộ nội dung rồi mới bật.
+:::
 
-#### A. Thiết lập thông tin
-Bao gồm các thông tin cơ bản và nâng cao:
-- **Tên trợ giảng** *(bắt buộc)*: Tên phản ánh mục tiêu sử dụng hoặc môn học.
-- **Mô hình gốc**: Chọn mô hình AI nền tảng (Ví dụ: Grok).
-- **Quyền truy cập**: Giới hạn cho sinh viên thuộc CTĐT hoặc Công khai.
-- **Mô tả & Ngữ cảnh hệ thống**: Cấu hình để AI hiểu vai trò của mình (Ví dụ: "Bạn là trợ giảng môn Cấu trúc dữ liệu...").
+### 2.1. Quản lý chương
 
-#### B. Quy trình tạo và nạp dữ liệu
-**Bước 1: Nhập tên trợ giảng**
+Chương dùng để nhóm các trợ giảng cho dễ theo dõi (ví dụ *Chương 1 đến Chương 3*). Trợ giảng chưa gán chương nằm trong nhóm **Chưa phân chương** ở cuối danh sách.
 
-**Bước 2: Lựa chọn học liệu**
-Giảng viên tải lên file tài liệu nguồn để AI học (hỗ trợ các định dạng: PDF, PPTX, DOCX...) hoặc chọn từ kho Học liệu có sẵn.
+Bấm **Quản lý chương** ở thanh trên:
 
-**Bước 3: Cấu hình bài kiểm tra (tự động)**
-Tại bước này, giảng viên thiết lập để hệ thống tự sinh đề kiểm tra từ tài liệu:
-- Số câu hỏi cho từng nhóm câu.
-- Điểm số của mỗi câu hỏi.
-- Ngôn ngữ sử dụng trong bài tập.
-- Số đề muốn tạo.
-> **Lưu ý:** Nếu chưa muốn tạo bài kiểm tra ngay, hãy bỏ dấu tick ở ô **“Tạo đề kiểm tra”**.
+1. Nhập tên ở ô **Thêm chương mới**, bấm **Thêm chương**.
+2. Dùng mũi tên **lên/xuống** để sắp xếp thứ tự chương. Thứ tự này là thứ tự hiển thị cho sinh viên.
+3. Bấm **Chọn trợ giảng** trên từng chương để gán trợ giảng vào chương.
+4. Biểu tượng bút để đổi tên, thùng rác để xóa chương.
 
-**Bước 4: Cấu hình phần sinh nội dung slide**
-- Chọn tài liệu nguồn (từ học liệu đã chọn hoặc tải mới).
-- Chọn ngôn ngữ để tạo slide.
-
-**Bước 5: Hoàn tất**
-Click nút **“Tạo mới”**. Hệ thống sẽ xử lý và tạo ra trợ giảng với đầy đủ slide và bài tập theo cấu hình.
-
-![Giao diện tạo mới trợ giảng](/img/gif-new/taotrogiang.gif)
+![Hộp thoại Quản lý chương](/img/GV_img/v2_quanly_chuong.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Quy trình Tạo mới trợ giảng.</em>
+  <em>Hộp thoại Quản lý chương.</em>
 </p>
 
-### 2.2. Hướng dẫn tạo Bài đọc
-Sau khi tạo trợ giảng xong, giảng viên vào tab **"Bài đọc"** để soạn thảo nội dung chuyên sâu.
-- Hệ thống hỗ trợ định dạng **Markdown**: Giúp trình bày văn bản khoa học, chèn code, bảng biểu, liên kết,...
-- Đây là nơi cung cấp kiến thức nền tảng bổ sung cho slide bài giảng.
+:::note
+Xóa chương **không xóa trợ giảng**. Các trợ giảng trong chương đó chuyển về *Chưa phân chương*.
+:::
 
-![Giao diện thêm nội dung Bài đọc](/img/gif-new/suabaidoc.gif)
+### 2.2. Tạo trợ giảng
+
+Bấm **Tạo mới** ở thanh trên. Hộp thoại **Tạo mới trợ giảng** gồm:
+
+| Trường | Ghi chú |
+|---|---|
+| **Tên trợ giảng** *(bắt buộc)* | Danh sách trợ giảng được sắp theo thứ tự ABC, nên đặt số thứ tự ở đầu, ví dụ `01. Giới thiệu chung` |
+| **Học liệu** *(bắt buộc)* | Chọn học liệu có sẵn của học phần, hoặc chọn **Tạo mới học liệu** để tải file lên |
+| **Tạo bài tập AI** + **Số lượng đề** | Tick nếu muốn AI sinh đề ngay khi tạo. Có thể tạo thêm đề sau |
+| **Cấu trúc đề và thang điểm** | Số câu và tổng điểm cho từng dạng: **Trắc nghiệm, Điền từ, Tự luận, Đúng sai**. Cột *Tổng* tự cộng |
+| **Ngôn ngữ** | Ngôn ngữ của đề (10 ngôn ngữ) |
+| **Không cho dán (paste)** | Mặc định bật: sinh viên không dán được vào câu tự luận và điền khuyết |
+| **Đoạn lệnh (prompt) bổ sung để AI tạo đề** | Yêu cầu riêng cho AI khi ra đề |
+
+![Hộp thoại Tạo mới trợ giảng](/img/GV_img/v2_tao_trogiang.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện Thêm nội dung Bài đọc.</em>
+  <em>Hộp thoại Tạo mới trợ giảng, đã điền cấu trúc đề 20 câu / 10 điểm.</em>
 </p>
-    **Giảng viên có thể sử dụng gemini và các đoạn prompt phù hợp để sinh các đoạn bài đọc** ([Gemini](https://gemini.google.com/)).
-    #### Gợi ý Prompt mẫu để xây dựng Bài đọc hiệu quả
 
-    Để giúp thầy cô tiết kiệm thời gian soạn thảo mà vẫn có nội dung chất lượng, dưới đây là một số mẫu Prompt (câu lệnh) gợi ý để yêu cầu AI viết bài đọc:
+Tick **Nâng cao** ở góc dưới để hiện thêm:
 
-    **Mẫu 1: Mở rộng nội dung từ Slide bài giảng**  
-    Dùng khi thầy cô muốn biến các gạch đầu dòng khô khan trên slide thành một bài văn hoàn chỉnh, dễ hiểu.
+| Trường | Ghi chú |
+|---|---|
+| **Đoạn lệnh (prompt) bổ sung để hỏi đáp với AI** | Quy định cách AI trả lời sinh viên khi chat. Đã có sẵn prompt mẫu của trường |
+| **Chọn mô hình gốc** *(bắt buộc)* | Model AI dùng cho chat |
+| **Gợi ý câu hỏi** | Tối đa 10 câu gợi ý hiện cho sinh viên khi mở chat |
+| **Mô tả** | Mô tả ngắn về trợ giảng |
 
-    Dựa trên các ý chính sau đây của bài học về [Tên chủ đề]:
-    - [Ý chính 1 trên slide]
-    - [Ý chính 2 trên slide]
-    - [Ý chính 3 trên slide]
-
-    Hãy viết một tài liệu đọc thêm chi tiết, giải thích rõ từng ý một. Sử dụng văn phong sư phạm, dễ hiểu. Hãy bổ sung thêm 1 ví dụ minh họa cụ thể cho mỗi ý để sinh viên dễ hình dung. Trình bày dưới dạng Markdown.
-
-    ---
-
-    **Mẫu 2: Giải thích chuyên sâu về một khái niệm khó**  
-    Dùng khi trong bài có một khái niệm trừu tượng mà slide không thể diễn giải hết.
-
-    Hãy đóng vai một giáo sư chuyên ngành [Tên chuyên ngành]. Hãy viết một bài đọc chuyên sâu giải thích về khái niệm [Tên khái niệm].  
-    Bài viết cần đi từ định nghĩa cơ bản đến phân tích chuyên sâu, so sánh với các khái niệm tương đồng và nêu rõ ưu/nhược điểm.  
-    Cuối bài hãy tóm tắt lại bằng một bảng so sánh để sinh viên dễ ôn tập.
-
-    ---
-
-    **Mẫu 3: Liên hệ thực tế và Case Study**  
-    Dùng để tăng tính hấp dẫn, giúp sinh viên thấy được ứng dụng thực tế của bài học.
-
-    Viết một bài đọc về ứng dụng của [Tên bài học/Công nghệ/Lý thuyết] trong thực tế hiện nay.  
-    Hãy đưa ra 2–3 case study (tình huống nghiên cứu) cụ thể tại các doanh nghiệp hoặc dự án thực tế.  
-    Phân tích xem họ đã áp dụng lý thuyết này như thế nào và kết quả đạt được ra sao.
-
-    ---
-
-    **Mẫu 4: Tổng hợp kiến thức và Câu hỏi tư duy**  
-    Dùng cho bài đọc tổng kết chương.
-
-    Hãy tổng hợp lại toàn bộ kiến thức quan trọng của chương [Tên chương].  
-    Sau đó, hãy gợi ý 5 câu hỏi tư duy (không phải câu hỏi trắc nghiệm) để sinh viên tự suy ngẫm và trả lời nhằm hiểu sâu hơn về bài học.  
-    Kèm theo gợi ý trả lời ngắn gọn cho từng câu hỏi.
-
-    
-
-### 2.3. Hướng dẫn chỉnh sửa Bài kiểm tra
-Sau khi tạo xong, giảng viên vào tab **"Bài tập AI"** để kiểm tra và tinh chỉnh lại bộ đề.
-
-#### A. Chỉnh sửa cấu hình
-- Tạo, chỉnh sửa, xóa thông tin cấu hình: Tiêu đề, thời gian làm bài (phút), mô tả, hạn nộp.
-- **Prompt tùy chỉnh nâng cao**: Giảng viên có thể viết lệnh chi tiết để AI sinh lại câu hỏi sát với nhu cầu hơn (Ví dụ: "Nội dung câu hỏi bằng tiếng Đức", "Tập trung vào kỹ năng phân tích").
-
-![Giao diện Cấu hình nâng cao bài kiểm tra](/img/GV_img/GV_cauhinhkiemtranangcao.png)
+![Phần Nâng cao của hộp thoại tạo trợ giảng](/img/GV_img/v2_tao_trogiang_nangcao.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện Cấu hình nâng cao bài kiểm tra.</em>
+  <em>Phần Nâng cao của hộp thoại tạo trợ giảng.</em>
 </p>
 
-#### B. Kiểm tra câu hỏi và đáp án
-Giảng viên cần click vào chi tiết bộ đề để rà soát nội dung của 3 dạng câu hỏi:
+Bấm **Tạo mới**. Hệ thống thông báo trợ giảng đã được tạo ở trạng thái tắt. Bài giảng AI, Tài liệu HT, Bài giảng Blended và Bài tập thủ công được thêm sau, trong hộp thoại **Chỉnh sửa**.
 
-**1. Câu hỏi Trắc nghiệm**
-- **Nội dung**: Chỉnh sửa câu hỏi và nội dung các phương án lựa chọn (A, B, C, D).
-- **Đáp án đúng**: Chọn đáp án đúng bằng cách click vào nút ký tự tương ứng (A, B, C, D) màu xanh lá.
-- **Điểm số**: Thiết lập điểm số cụ thể cho câu hỏi.
+### 2.3. Hộp thoại Chỉnh sửa trợ giảng
 
-![Giao diện chỉnh sửa câu hỏi trắc nghiệm](/img/GV_img/GV_tracnghiem.png)
+Trên thẻ trợ giảng, bấm **…** → **Chỉnh sửa**. Hộp thoại có **6 thẻ**:
+
+| Thẻ | Nội dung | Mục |
+|---|---|---|
+| **Cơ bản** | Tên, học liệu, phần Nâng cao (prompt chat, model, gợi ý câu hỏi, mô tả) | — |
+| **Tài liệu HT** | Giáo trình tương tác do AI soạn, hoặc tài liệu Markdown | 2.4 |
+| **Bài tập AI** | Cấu hình đề, tạo đề, import đề, danh sách đề | 2.5 |
+| **Bài tập** | Bài tập tự luận / nộp file do giảng viên ra đề | 2.6 |
+| **Bài giảng AI** | Tải slide lên, AI viết nội dung và câu hỏi cho từng slide | 2.7 |
+| **Bài giảng Blended** | Tải bài giảng iSpring (HTML5) lên | 2.8 |
+
+![Thẻ Cơ bản của hộp thoại Chỉnh sửa](/img/GV_img/v2_sua_coban.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện chỉnh sửa câu hỏi Trắc nghiệm.</em>
+  <em>Thẻ Cơ bản. Sửa xong bấm Cập nhật.</em>
 </p>
 
-**2. Câu hỏi Điền từ**
-- **Nội dung**: Chỉnh sửa câu dẫn nhập hoặc đoạn văn bản chứa chỗ trống.
-- **Đáp án đúng**: Nhập từ khóa chính xác mà sinh viên cần điền. Hệ thống sẽ so khớp chính xác câu trả lời của sinh viên với từ khóa này để chấm điểm.
+### 2.4. Tài liệu HT (Tài liệu học tập)
 
-![Giao diện chỉnh sửa câu hỏi điền từ](/img/GV_img/GV_dientu.png)
+Thẻ **Tài liệu HT** có 2 chế độ ở góc trên bên trái:
+
+- **Giáo trình tương tác**: AI soạn một chương học có xen kẽ hoạt động (trắc nghiệm, điền khuyết, thẻ ghi nhớ...). Sinh viên học từng phần và làm hoạt động ngay trong bài.
+- **Tài liệu (Markdown)**: tự soạn văn bản bằng Markdown (thay cho mục *Bài đọc* trước đây).
+
+Giáo trình tương tác được làm qua **3 bước**: **1. Tài liệu → 2. Dàn ý → 3. Xem & xuất bản**.
+
+#### Bước 1: Tài liệu nguồn và thiết lập chương
+
+**Tài liệu nguồn**, chọn một trong ba cách:
+
+- Dán nội dung vào ô lớn.
+- **Tải file** `.docx`, `.pptx`, `.pdf`, `.txt`.
+- **Chọn từ Học liệu AI** của học phần.
+
+Tối đa **60.000 ký tự**. Bộ đếm ở góc dưới ô nhập.
+
+**Thiết lập chương** (cột bên phải):
+
+| Thiết lập | Ghi chú |
+|---|---|
+| **Tên chương** | Để trống thì AI tự đặt |
+| **Người học** | Mặc định *Sinh viên đại học* |
+| **Ngôn ngữ nội dung** | AI soạn toàn bộ chương bằng ngôn ngữ này, kể cả khi tài liệu nguồn viết bằng ngôn ngữ khác |
+| **Độ khó câu hỏi** | **Cơ bản** (hiểu khái niệm), **Vận dụng** (tình huống mới, 2 bước suy luận), **Nâng cao** (nhiều dữ kiện, phân tích, đánh giá) |
+| **Số câu hỏi kiểm tra cuối chương** | Mặc định 8 |
+| **Mức tương tác** | **Vừa** (~40% hoạt động), **Cao** (~55%), **Rất cao** (~70%) |
+
+**Loại hoạt động**, tick những loại muốn có:
+
+| | |
+|---|---|
+| Trắc nghiệm, đúng/sai | Sơ đồ quy trình, bản đồ khái niệm |
+| Điền khuyết | Bảng so sánh |
+| Ghép cặp, sắp xếp | Tình huống |
+| Thẻ ghi nhớ | Câu hỏi suy ngẫm |
+| Ví dụ giải mẫu | Đoạn mã (môn lập trình) |
+
+Ô **Chỉ dẫn riêng cho AI** để thêm yêu cầu riêng, ví dụ *"Lấy ví dụ trong ngành ngân hàng"*.
+
+![Bước 1: Tài liệu nguồn và thiết lập chương](/img/GV_img/v2_tlht_b1.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện chỉnh sửa câu hỏi Điền từ.</em>
+  <em>Bước 1: Tài liệu nguồn và Thiết lập chương.</em>
 </p>
 
-**3. Câu hỏi Tự luận**
-Đây là dạng câu hỏi được AI hỗ trợ chấm điểm dựa trên ý nghĩa và tiêu chí.
-- **Đáp án mẫu**: Cung cấp câu trả lời chuẩn hoặc các ý chính cần có để AI làm cơ sở tham chiếu.
-- **Tiêu chí chấm điểm (Quan trọng)**: Giảng viên định nghĩa các tiêu chí chấm điểm, mỗi tiêu chí một dòng kèm theo trọng số phần trăm (%).
-> **Cơ chế tính điểm:** Tổng điểm thực tế của sinh viên bằng tổng trọng số của các tiêu chí đạt được nhân với điểm số của câu hỏi.
-> *Ví dụ:* Câu hỏi có điểm số là **0.6**. Sinh viên trả lời đạt được tiêu chí *"Clarity of explanation (40%)"*. Số điểm sinh viên nhận được cho tiêu chí này là: `40% x 0.6 = 0.24 điểm`.
+Bấm **Lập dàn ý bằng AI**.
 
-![Giao diện chỉnh sửa câu hỏi tự luận](/img/GV_img/GV_tuluan.png)
+#### Bước 2: Duyệt dàn ý
+
+AI đề xuất dàn ý gồm nhiều phần (thường khoảng 6 phần). Mỗi phần có tên và đoạn mô tả trọng tâm. Giảng viên có thể:
+
+- Sửa tên và nội dung từng phần.
+- Đổi thứ tự bằng mũi tên **lên/xuống**, xóa bằng thùng rác, **Thêm phần**.
+- Sửa **Thông tin chương** ở cột phải: tên chương, câu dẫn, mục tiêu học tập (mỗi dòng một mục tiêu), câu hỏi khởi động.
+
+![Bước 2: Duyệt dàn ý](/img/GV_img/v2_tlht_b2_danyi.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện chỉnh sửa câu hỏi Tự luận và cấu hình Tiêu chí chấm điểm.</em>
+  <em>Bước 2: Duyệt dàn ý.</em>
 </p>
 
-**4. Duyệt câu hỏi (Hoàn tất)**
-Sau khi kiểm tra hoặc chỉnh sửa xong, giảng viên cần thực hiện thao tác duyệt:
-- Click vào **nút màu vàng (biểu tượng chiếc khiên)** ở góc trên bên phải mỗi câu hỏi để đánh dấu là **Đã kiểm duyệt**.
-- Chỉ những câu hỏi đã qua kiểm duyệt mới được lưu chính thức vào ngân hàng đề.
-- Sử dụng nút màu đỏ (thùng rác) nếu muốn xóa bỏ câu hỏi đó.
-![Giao diện Chỉnh sửa đề](/img/Admin_img/Ad_chinhsuade.png)
+Bấm **Sinh chương tương tác**. Việc sinh chạy trên máy chủ, mất vài phút. **Có thể đóng trang** rồi quay lại sau.
+
+#### Bước 3: Xem, chỉnh sửa và xuất bản
+
+Chương hoàn chỉnh hiện ra với mục lục bên trái (Giới thiệu, các phần, Tổng kết & kiểm tra, Thuật ngữ). Thanh công cụ có:
+
+- **Chỉnh sửa**: sửa trực tiếp chữ và hoạt động trong chương.
+- **Xem như sinh viên**: xem đúng giao diện sinh viên sẽ thấy.
+- **↶ ↷**: hoàn tác / làm lại.
+- **Xuất bản**: đưa chương cho sinh viên học.
+
+![Bước 3: Xem chương đã sinh](/img/GV_img/v2_tlht_b3_xem.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện Kiểm tra và chỉnh sửa chi tiết câu hỏi.</em>
+  <em>Bước 3: Chương tương tác đã sinh xong, đang ở chế độ Chỉnh sửa.</em>
 </p>
 
-![Ví dụ câu hỏi đã được kiểm duyệt](/img/GV_img/GV_cauhoikiemduyet.png)
+Khi bấm **Xuất bản**, hệ thống hỏi xác nhận trạng thái kiểm duyệt:
+
+| Lựa chọn | Kết quả |
+|---|---|
+| **Tôi đã kiểm tra toàn bộ nội dung do AI tạo ra** | Chương xuất bản bình thường |
+| **Tôi chưa kiểm tra đầy đủ nhưng vẫn muốn xuất bản** | Chương có nhãn **Chưa kiểm duyệt đủ**, sinh viên thấy dải cảnh báo vàng *"Nội dung do AI tạo, chưa được kiểm duyệt đầy đủ"* |
+
+Phải tick ô **Xác nhận trách nhiệm** rồi mới bấm được **Xác nhận và xuất bản**.
+
+![Xác nhận trước khi xuất bản](/img/GV_img/v2_tlht_xuatban.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Ví dụ câu hỏi đã được kiểm duyệt.</em>
+  <em>Hộp thoại xác nhận trước khi xuất bản.</em>
 </p>
 
-#### C. Kiểm tra chấm điểm
-Hệ thống cho phép giảng viên can thiệp thủ công để xem xét và điều chỉnh lại điểm số của sinh viên trong trường hợp phát hiện AI chấm chưa chính xác hoặc cần chấm lại theo yêu cầu.
+Sau khi xuất bản, góc trên hiện nhãn **Đã xuất bản** (và *Chưa kiểm duyệt đủ* nếu chọn lựa chọn thứ hai). Bấm **Về bản nháp** để thu hồi chương về bản nháp, sinh viên sẽ không thấy nữa.
 
-**Quy trình thực hiện:**
-
-1.  **Truy cập danh sách bài làm**:
-    - Tại giao diện thẻ trợ giảng, click chọn nút **"Bài tập AI"**.
-    - Tìm đến mục **Lịch sử làm bài** (hoặc danh sách nộp bài) để xem kết quả của sinh viên.
-
-2.  **Chọn lượt làm bài cần sửa**:
-    - Tìm sinh viên cần kiểm tra.
-    - Tại dòng hiển thị lượt làm bài tương ứng, click chọn nút **Chỉnh sửa** (nút chức năng nằm ở vị trí ngoài cùng bên phải).
-
-3.  **Thực hiện sửa điểm**:
-    - Giao diện sẽ hiển thị chi tiết bài làm của sinh viên kèm theo đáp án và điểm số AI đã chấm.
-    - Giảng viên tìm đến câu hỏi có sai sót, nhập lại điểm số chính xác vào ô điểm.
-    - Xác nhận lưu lại để cập nhật điểm số mới cho sinh viên.
-
-![Giao diện sửa điểm sinh viên](/img/gif-new/suadiemsvien.gif)
+![Chương đã xuất bản](/img/GV_img/v2_tlht_daxuatban.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện minh họa thao tác sửa điểm sinh viên.</em>
+  <em>Chương đã xuất bản, có nhãn Chưa kiểm duyệt đủ và nút Về bản nháp.</em>
 </p>
 
-### 2.4. Hướng dẫn chỉnh sửa Bài giảng AI
-Giảng viên vào nút **"Bài giảng AI"** để rà soát lại nội dung slide và các câu hỏi tương tác đi kèm.
+:::tip
+Nên chọn **Tôi đã kiểm tra toàn bộ nội dung** sau khi đã đọc hết chương bằng **Xem như sinh viên**. Dải cảnh báo vàng khiến sinh viên ít tin tưởng nội dung hơn.
+:::
 
-- **Kiểm tra nội dung Slide**: Chỉnh sửa text, tiêu đề, hoặc tải lại hình ảnh/file slide mới nếu nội dung AI sinh chưa chính xác.
-- **Kiểm tra câu hỏi (Check Questions)**:
-    - Click vào nút **"Danh sách câu hỏi"** trên thanh công cụ.
-    - Tại đây, giảng viên kiểm tra danh sách câu hỏi trắc nghiệm ngắn đi kèm mỗi slide.
-- **Cấu hình điều kiện qua bài**:
-    - Giảng viên có thể **đặt số câu hỏi bắt buộc phải trả lời đúng** để sinh viên được phép chuyển sang slide tiếp theo. Điều này giúp đảm bảo sinh viên thực sự nắm được nội dung trước khi học phần mới.
+### 2.5. Bài tập AI
 
-  ![Giao diện trang chỉnh sửa slide bài giảng AI](/img/GV_img/GV_chinhsuaslide.png)
-      <p style={{ textAlign: 'center' }}>
-        <em>Giao diện trang chỉnh sửa slide bài giảng AI.</em>
-      </p>
-  - Giảng viên có thể kiểm tra danh sách câu hỏi của slide bài giảng bằng cách click vào nút “Danh sách câu hỏi”.
-  ![Danh sách câu hỏi của slide bài giảng](/img/GV_img/GV_listcauhoislide.png)
-      <p style={{ textAlign: 'center' }}>
-        <em>Danh sách câu hỏi của slide bài giảng.</em>
-      </p>
+Thẻ **Bài tập AI** gồm:
 
-  - Trong phần chỉnh sửa giảng viên có thể thay đổi số câu hỏi sinh viên cần trả lời để qua slide ở phần **Số câu hỏi cần trả lời để qua bài giảng**.
-  ![Số câu hỏi sinh viên cần trả lời](/img/GV_img/GV_thaydoisocauhoi.png)
-      <p style={{ textAlign: 'center' }}>
-        <em>Thay đổi số câu hỏi sinh viên cần trả lời.</em>
-      </p>
+- **Thông tin cấu hình**: tiêu đề, thời gian làm bài (phút). Biểu tượng bút để sửa, thùng rác để xóa cấu hình.
+- **Bố cục câu hỏi**: số câu và điểm của từng dạng, tùy chọn *Không cho dán*, tổng cộng.
+- **Tạo đề mới**: AI sinh thêm một đề theo cấu hình.
+- **Import đề**: nhập đề từ file (xem 2.5.5).
+- **Danh sách đề**: mỗi đề có công tắc bật/tắt, nút tải xuống, sửa, xóa.
 
-<Draft>
+![Thẻ Bài tập AI](/img/GV_img/v2_baitapai_tab.png)
 
-### 2.5. Cấu hình nâng cao cho Bài tập AI
+<p style={{ textAlign: 'center' }}>
+  <em>Thẻ Bài tập AI với cấu hình 20 câu / 10 điểm và một đề đã tạo.</em>
+</p>
 
-#### A. Bốn dạng câu hỏi
-
-Ngoài 3 dạng nói trên, hệ thống đã có thêm dạng **Đúng/Sai**:
+#### 2.5.1. Bốn dạng câu hỏi
 
 | Dạng câu hỏi | AI chấm thế nào |
 |---|---|
 | **Trắc nghiệm** | So khớp đáp án đã chọn |
 | **Điền từ** | AI so khớp ngữ nghĩa với đáp án mẫu, giảng viên có thể chấm lại tay |
 | **Tự luận** | AI chấm theo tiêu chí và trọng số % giảng viên đặt |
-| **Đúng/Sai** | So khớp lựa chọn Đúng hoặc Sai |
+| **Đúng/Sai** | So khớp lựa chọn Đúng hoặc Sai của từng ý |
 
-Khi tạo cấu hình đề, mỗi dạng khai báo riêng **Số câu hỏi** và **Tổng điểm**.
+#### 2.5.2. Kiểm tra câu hỏi và đáp án
 
-![Bảng tóm tắt cấu hình đề kiểm tra](/img/GV_img/GV_cauhinh_4dang.png)
+Bấm biểu tượng bút trên một đề để mở chi tiết và rà soát từng câu:
+
+**1. Trắc nghiệm**: sửa câu hỏi, các phương án A, B, C, D; bấm vào ký tự để chọn đáp án đúng (màu xanh lá); đặt điểm cho câu.
+
+![Chỉnh sửa câu hỏi trắc nghiệm](/img/GV_img/GV_tracnghiem.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Bảng tóm tắt cấu hình đề kiểm tra.</em>
+  <em>Chỉnh sửa câu hỏi Trắc nghiệm.</em>
 </p>
 
-#### B. Chọn ngôn ngữ đề
+**2. Điền từ**: sửa câu dẫn có chỗ trống và đáp án mẫu.
 
-Đề có thể sinh bằng 10 ngôn ngữ: Tiếng Việt, Anh, Trung, Nhật, Hàn, Pháp, Đức, Tây Ban Nha, Nga, Thái. Chọn ở ô **Ngôn ngữ** ngay dưới bảng cấu trúc đề.
+![Chỉnh sửa câu hỏi điền từ](/img/GV_img/GV_dientu.png)
 
-#### C. Chống gian lận: Không cho dán (paste)
+<p style={{ textAlign: 'center' }}>
+  <em>Chỉnh sửa câu hỏi Điền từ.</em>
+</p>
 
-Trong cấu hình đề có tuỳ chọn **Không cho dán (paste)**:
+**3. Tự luận**: nhập **đáp án mẫu** và **tiêu chí chấm điểm**, mỗi tiêu chí một dòng kèm trọng số %.
 
-- **Có** (mặc định): sinh viên **không** dán được nội dung vào ô trả lời của câu Tự luận và Điền từ — buộc phải tự gõ.
-- **Không**: cho phép dán bình thường.
+> **Cơ chế tính điểm:** điểm của sinh viên bằng tổng trọng số các tiêu chí đạt được nhân với điểm câu hỏi.
+> *Ví dụ:* câu hỏi 0,6 điểm, sinh viên đạt tiêu chí *"Clarity of explanation (40%)"* thì được `40% × 0,6 = 0,24 điểm` cho tiêu chí đó.
 
-#### D. Bài đọc kèm đề
+![Chỉnh sửa câu hỏi tự luận](/img/GV_img/GV_tuluan.png)
 
-Cho phép gắn một **tệp bài đọc** vào đề. Khi sinh viên làm bài, màn hình chia đôi: bên trái là bài đọc, bên phải là câu hỏi.
+<p style={{ textAlign: 'center' }}>
+  <em>Chỉnh sửa câu hỏi Tự luận và tiêu chí chấm điểm.</em>
+</p>
 
-**Cách làm:**
-1. Trong cấu hình đề, bật mục **Bài đọc**.
-2. Chọn tệp ở ô **`-- Chọn tệp bài đọc --`** (lấy từ học liệu đã tải lên của trợ giảng).
-3. Lưu cấu hình.
+**4. Duyệt câu hỏi**: bấm **nút màu vàng (biểu tượng khiên)** ở góc trên bên phải mỗi câu để đánh dấu **Đã kiểm duyệt**. Nút thùng rác màu đỏ để xóa câu.
 
-:::tip
-Nếu ô chọn tệp báo *"hãy chọn tệp bài đọc trước"* nghĩa là chưa có học liệu phù hợp — hãy tải học liệu lên cho trợ giảng trước.
-:::
+![Câu hỏi đã được kiểm duyệt](/img/GV_img/GV_cauhoikiemduyet.png)
 
-#### E. Prompt riêng cho từng việc
+<p style={{ textAlign: 'center' }}>
+  <em>Ví dụ câu hỏi đã được kiểm duyệt.</em>
+</p>
 
-Giảng viên có thể viết prompt tuỳ chỉnh **tách riêng** cho:
+#### 2.5.3. Sửa điểm bài làm của sinh viên
 
-- **Sinh nội dung slide bài giảng**
-- **Sinh câu hỏi bài tập AI**
+Khi AI chấm chưa đúng, giảng viên sửa tay:
 
-Nhờ vậy có thể yêu cầu văn phong slide khác với yêu cầu ra đề (ví dụ slide viết dễ hiểu, đề lại tập trung vận dụng cao).
+1. Trên thẻ trợ giảng, bấm **Bài tập AI**, tìm đến **lịch sử làm bài** của sinh viên.
+2. Bấm **Chỉnh sửa** ở dòng lượt làm bài cần sửa.
+3. Nhập lại điểm cho câu bị chấm sai, lưu lại.
 
-#### F. Giới hạn số lượt làm bài
+Câu **Điền từ** do AI chấm theo ngữ nghĩa nên đôi khi sai. Bảng kết quả chi tiết có riêng phần câu Điền từ để đối chiếu nhanh đáp án mẫu và câu trả lời của sinh viên.
 
-Mỗi sinh viên chỉ được làm **tối đa 3 lượt** cho một bài tập AI. Hệ thống hiển thị *"Số lần đã làm: x/3"* trên thẻ bài tập; hết lượt sẽ hiện **"Đã hết lượt làm bài"**.
+![Sửa điểm sinh viên](/img/gif-new/suadiemsvien.gif)
 
-### 2.6. Xuất và nhập đề
+<p style={{ textAlign: 'center' }}>
+  <em>Thao tác sửa điểm bài làm của sinh viên.</em>
+</p>
 
-#### A. Tải đề ra file
+#### 2.5.4. Các tùy chọn khác của đề
 
-Ở danh sách bộ đề, mỗi đề có menu **Tải xuống** với 3 lựa chọn:
+- **Ngôn ngữ đề**: 10 ngôn ngữ (Việt, Anh, Trung, Nhật, Hàn, Pháp, Đức, Tây Ban Nha, Nga, Thái).
+- **Không cho dán (paste)**: *Có* (mặc định) thì sinh viên phải tự gõ câu Tự luận và Điền từ.
+- **Bài đọc kèm đề**: gắn một tệp bài đọc vào đề; khi làm bài, màn hình chia đôi, bên trái là bài đọc, bên phải là câu hỏi. Chọn tệp ở ô **`-- Chọn tệp bài đọc --`** (lấy từ học liệu của trợ giảng).
+- **Prompt tùy chỉnh**: ví dụ *"Nội dung câu hỏi bằng tiếng Đức"*, *"Tập trung vào kỹ năng phân tích"*.
+- **Số lượt làm bài**: mỗi sinh viên làm tối đa **3 lượt** một bài tập AI. Thẻ bài tập hiện *"Số lần đã làm: x/3"*.
+
+#### 2.5.5. Xuất và nhập đề
+
+**Tải đề ra file**: mỗi đề có nút **Tải xuống** với 3 lựa chọn:
 
 | Lựa chọn | Kết quả |
 |---|---|
-| **Tải đề kiểm tra** | File `.docx` đề bài (không đáp án) — dùng để in, phát bản giấy |
+| **Tải đề kiểm tra** | File `.docx` đề bài (không đáp án), dùng để in |
 | **Tải đáp án** | File `.docx` đề bài kèm đáp án và giải thích |
-| **Tải file .md để sửa** | File Markdown đúng mẫu import — sửa xong import ngược lại hệ thống |
+| **Tải file .md để sửa** | File Markdown đúng mẫu import, sửa xong import ngược lại |
 
-#### B. Import đề từ file
+**Import đề từ file**, khi đã có sẵn ngân hàng câu hỏi:
 
-Dùng khi giảng viên đã có sẵn ngân hàng câu hỏi, không muốn để AI sinh.
-
-1. Ở danh sách bộ đề, chọn **Import đề từ file**.
-2. Kéo–thả hoặc bấm **chọn file**. Hỗ trợ `.md`, `.docx`, `.txt`.
-3. Hệ thống phân tích và hiện bảng đếm: *Trắc nghiệm … / Điền từ … / Tự luận … / Đúng-Sai …*
-4. Nếu số câu chưa khớp cấu hình đề, hệ thống báo **"Chưa đủ theo cấu hình đề"** và chưa cho import — hãy bổ sung câu hỏi hoặc sửa lại cấu hình.
-5. Bấm **Import**.
+1. Bấm **Import đề**.
+2. Kéo–thả hoặc chọn file `.md`, `.docx`, `.txt`.
+3. Hệ thống đếm số câu theo từng dạng. Nếu chưa khớp cấu hình đề, hệ thống báo **"Chưa đủ theo cấu hình đề"** và chưa cho import.
+4. Bấm **Import**.
 
 ![Hộp thoại Import đề từ file](/img/GV_img/GV_import_de.png)
 
@@ -446,230 +416,229 @@ Dùng khi giảng viên đã có sẵn ngân hàng câu hỏi, không muốn đ�
   <em>Hộp thoại Import đề từ file.</em>
 </p>
 
-#### C. Công cụ "Chuyển đề về mẫu import"
-
-Nếu file câu hỏi của giảng viên **không đúng mẫu**, dùng công cụ này để nhờ AI chuyển giúp:
+**Chuyển đề về mẫu import**, khi file câu hỏi chưa đúng mẫu:
 
 1. Mở **Chuyển đề về mẫu import**.
-2. Dán câu hỏi thô vào ô **Nhập câu hỏi thô của bạn** (hoặc bấm **Tải file câu hỏi** để đọc từ `.doc`, `.docx`, `.md`, `.txt`).
-3. Bấm **Lấy prompt** → bấm **Copy prompt**.
-4. Dán prompt đó vào một công cụ AI bất kỳ, lấy kết quả trả về lưu thành file `.md`.
-5. Quay lại bước Import ở trên.
+2. Dán câu hỏi thô vào ô **Nhập câu hỏi thô của bạn**, hoặc bấm **Tải file câu hỏi**.
+3. Bấm **Lấy prompt** → **Copy prompt**.
+4. Dán prompt vào một công cụ AI bất kỳ, lưu kết quả thành file `.md`.
+5. Import file đó như trên.
 
-### 2.7. Chấm lại câu Điền từ bằng tay
+### 2.6. Bài tập (bài tập thủ công)
 
-Câu **Điền từ** do AI chấm theo ngữ nghĩa nên đôi khi sai. Giảng viên vào chi tiết bài làm của sinh viên và **nhập lại điểm cho từng câu**, dùng như phương án dự phòng khi AI chấm sai.
+Dùng cho bài tập tự luận hoặc nộp file (ảnh, PDF, Excel) do giảng viên ra đề và chấm tay.
 
-Trong bảng kết quả chi tiết có riêng phần hiển thị các câu Điền từ để đối chiếu nhanh đáp án mẫu và câu trả lời của sinh viên.
+**Bước 1: Tạo cấu hình.** Ở thẻ **Bài tập**, bấm **Tạo cấu hình mới**, nhập:
 
-</Draft>
+- **Tên cấu hình** *(bắt buộc)*, **Mô tả**
+- **Số câu hỏi** *(bắt buộc)*: mọi đề của trợ giảng này đều có đúng số câu này
+- **Tổng điểm** *(bắt buộc)*
 
-<Draft>
+Bấm **Lưu cấu hình**.
 
-### 2.8. Công cụ dùng khi đang giảng trên slide
-
-Khác với phần chỉnh sửa ở trên, đây là các công cụ dùng **trong lúc đứng lớp**.
-
-#### A. Chọn lớp trước khi giảng
-
-Ở **góc trên bên phải** màn hình Bài giảng AI có ô **chọn lớp**. Đây là bước bắt buộc để các công cụ dưới đây hoạt động, vì mọi số liệu đều tính theo lớp.
-
-:::caution
-Chưa chọn lớp, các nút sẽ mờ đi và hiện nhắc *"Chọn lớp trước khi giảng bài"*.
-:::
-
-![Màn hình Bài giảng AI khi đang giảng](/img/GV_img/GV_thanhcongcu_slide.png)
+![Tạo cấu hình bài tập](/img/GV_img/v2_baitap_cauhinh.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Màn hình Bài giảng AI: ô chọn lớp ở trên, các nút thao tác ở thanh dưới.</em>
+  <em>Thiết lập cấu hình bài tập: 2 câu, 10 điểm.</em>
 </p>
 
-#### B. "Kiến thức mờ" — chỗ sinh viên chưa hiểu
+**Bước 2: Tạo đề.** Bấm **Tạo đề mới**, hộp thoại **Tạo đề bài tự luận** mở ra:
 
-Khi tự học, sinh viên bấm nút **Chưa hiểu** ở bất kỳ slide nào và mô tả phần chưa nắm được. Các mô tả đó gom lại thành **Kiến thức mờ** của slide.
+| Trường | Ghi chú |
+|---|---|
+| **Tiêu đề đề bài** *(bắt buộc)* | |
+| **Mô tả** | Hướng dẫn chung cho sinh viên |
+| **Chọn lớp** | Chọn được nhiều lớp. Chỉ lớp được chọn mới thấy đề này |
+| **Câu 1, Câu 2, ...** | Nội dung câu hỏi và **Điểm** của từng câu |
+| **Đính kèm file** | Mỗi câu đính kèm được ảnh, PDF hoặc Excel, tối đa 5 MB |
 
-Trên thanh công cụ slide, nút **Kiến thức mờ (n)** hiện số lượng đề nghị đang mở của slide hiện tại. Bấm vào để xem hộp thoại **Nội dung cần giải thích thêm**, liệt kê từng ghi chú kèm số slide và thời gian.
+Bấm **Lưu đề bài**.
+
+![Hộp thoại Tạo đề bài tự luận](/img/GV_img/v2_baitap_taode.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Hộp thoại Tạo đề bài tự luận.</em>
+</p>
+
+Đề vừa tạo hiện trong **Danh sách đề**, có công tắc bật/tắt, nút sửa và xóa. Nếu có nhiều đề cho cùng một lớp, mỗi sinh viên được **chọn ngẫu nhiên một đề**.
+
+![Danh sách đề bài tập](/img/GV_img/v2_baitap_dsde.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Danh sách đề của bài tập thủ công.</em>
+</p>
+
+:::note Ai làm bước nào
+Trưởng nhóm học phần soạn cấu hình và đề. Giảng viên giảng dạy mở **Bài tập** trên thẻ trợ giảng, thẻ **Đề bài** để **gán đề cho lớp mình**, và chấm bài ở thẻ **Danh sách sinh viên** (xem mục 3.3).
+:::
+
+### 2.7. Bài giảng AI
+
+Ở thẻ **Bài giảng AI**:
+
+1. Kéo–thả hoặc bấm **Chọn tệp** để tải slide lên. Hỗ trợ **JPEG, PNG, JPG, PPTX, PDF**, tối đa **10 MB**.
+2. AI tách từng slide, viết **nội dung giải thích** và **câu hỏi** cho mỗi slide. Hộp tiến trình hiện *"Đang tạo nội dung... x/y"*. Bấm **Ẩn tiến trình** để làm việc khác trong lúc chờ.
+
+![Tải slide lên cho Bài giảng AI](/img/GV_img/v2_bgai_tailen.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Thẻ Bài giảng AI khi chưa có bài giảng.</em>
+</p>
+
+![AI đang tạo nội dung cho từng slide](/img/GV_img/v2_bgai_dangtao.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>AI đang tạo nội dung cho từng slide.</em>
+</p>
+
+Sau khi tạo xong, màn hình chia 3 phần:
+
+- **Cột trái**: danh sách slide. Nút **+** để chèn slide mới.
+- **Giữa**: hình slide.
+- **Phải**: nội dung AI viết (Nội dung chính, Ví dụ, Tóm tắt). Nút **↻** để AI viết lại, nút bút để sửa tay.
+
+Thanh dưới cùng có **Trang trước / Trang sau**, **Danh sách câu hỏi**, **Xuất/Nhập câu hỏi**. Dòng *"Để tiếp tục bài học, cần trả lời: N câu hỏi"* cho biết sinh viên phải trả lời đúng bao nhiêu câu mới sang được slide sau.
+
+![Một slide của Bài giảng AI](/img/GV_img/v2_bgai_slide.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Một slide của Bài giảng AI: hình slide và nội dung AI viết.</em>
+</p>
+
+Bấm **Danh sách câu hỏi** để xem và sửa câu hỏi của slide: nội dung, các lựa chọn, đáp án đúng, giải thích. Có nút **Thêm câu hỏi**, **Xóa tất cả**, và trên từng câu có nút duyệt, ẩn/hiện, khóa, xóa.
+
+![Danh sách câu hỏi của slide](/img/GV_img/v2_bgai_cauhoi.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Danh sách câu hỏi của một slide.</em>
+</p>
+
+Các công cụ khác khi soạn:
+
+- **Số câu cần trả lời để qua slide**: đổi trong phần chỉnh sửa.
+- **Xuất / nhập câu hỏi hàng loạt** (hộp thoại **Quản lý câu hỏi slide**): tick slide muốn xuất, hệ thống tạo file Markdown theo mẫu `## Slide X: Tiêu đề`. Khi nhập, chọn **Cập nhật** (ghi đè câu cũ) hoặc **Thêm** (giữ câu cũ). Slide không tồn tại sẽ bị bỏ qua.
+- **Nhúng video vào slide**: gắn link video, trình phát có nút lùi/tới 10 giây và phóng to. Nguồn chặn nhúng sẽ hiện link *"Video không hiển thị?"* để mở tab mới.
+- **Chèn / xóa slide ở giữa bài**, không chỉ thêm ở cuối.
+
+### 2.8. Bài giảng Blended
+
+Dùng cho bài giảng tương tác soạn bằng **iSpring** và xuất ra **HTML5**.
+
+:::info Chuẩn bị file
+Trong iSpring chọn **Publish → HTML5**. iSpring tạo một thư mục tên *"&lt;tên bài&gt; (Published)"*. Có 2 cách tải lên:
+- Kéo thả **cả thư mục** đó vào ô *Chọn cả thư mục (Published)*. Không cần nén.
+- Hoặc nén thư mục thành **.zip** rồi chọn ở ô *Chọn file .zip*. Nên dùng cách này khi mạng chậm hoặc thư mục có rất nhiều file (trên khoảng 900 file).
+
+Hệ thống chỉ nhận bản xuất HTML5 của iSpring. **Không hỗ trợ file .h5p.**
+:::
+
+Các bước:
+
+1. Nhập **Tên bài giảng** *(bắt buộc)*. Đây là tên sinh viên nhìn thấy.
+2. **Yêu cầu hoàn thành trước** (tùy chọn): chọn một bài giảng Blended khác mà sinh viên phải học xong mới mở được bài này. Mặc định *Không yêu cầu — vào được ngay*.
+3. Chọn thư mục hoặc file .zip. Hệ thống tải lên và kiểm tra.
+
+![Thẻ Bài giảng Blended](/img/GV_img/v2_blended_tailen.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Thẻ Bài giảng Blended khi chưa tải bài.</em>
+</p>
+
+Tải xong, thẻ hiện số file, dung lượng, số slide và trạng thái **Sẵn sàng**. Các thao tác:
+
+| Thao tác | Tác dụng |
+|---|---|
+| **Hiển thị cho sinh viên** | Công tắc, **mặc định tắt**. Bật thì sinh viên mới thấy nút *Blended Learning* |
+| **Xem thử** | Mở bài giảng như sinh viên |
+| **Thay bằng bài giảng khác** | Tải bản mới thay bản cũ. **Tiến độ của sinh viên sẽ bắt đầu lại từ đầu** |
+| Biểu tượng bút | Đổi tên bài giảng |
+| Thùng rác | Xóa bài giảng |
+
+![Bài giảng Blended đã tải lên](/img/GV_img/v2_blended_xong.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Bài giảng Blended đã tải lên, trạng thái Sẵn sàng.</em>
+</p>
 
 :::note
-Danh sách này **ẩn danh tính** sinh viên — giảng viên chỉ thấy nội dung chưa hiểu, không thấy ai gửi. Mục đích là để sinh viên thoải mái nói ra chỗ mình chưa nắm.
+*Số slide* chỉ hiện sau khi có người mở bài giảng lần đầu. Tiến độ Blended được tính vào cột **Blended** (Đạt / Không đạt) trong bảng điểm nếu giảng viên bật cột đó (xem mục 7).
 :::
-
-**Cách dùng gợi ý:** trước buổi học, lướt qua các slide có số Kiến thức mờ cao để biết cần giảng kỹ chỗ nào.
-
-![Hộp thoại Nội dung cần giải thích thêm](/img/GV_img/GV_kienthucmo_dialog.png)
-
-<p style={{ textAlign: 'center' }}>
-  <em>Hộp thoại Nội dung cần giải thích thêm.</em>
-</p>
-
-#### C. Tỉ lệ trả lời đúng theo slide
-
-Nút này hiện **tỉ lệ trả lời đúng của cả lớp** ở slide hiện tại. Bấm vào để xem bảng chi tiết: *Sinh viên · Đúng · Tổng · Tỉ lệ*.
-
-Màu của nút thay đổi theo tỉ lệ, giúp lướt nhanh qua các slide để tìm chỗ lớp làm sai nhiều.
-
-#### D. Xuất / nhập câu hỏi slide hàng loạt
-
-Ngoài việc sửa từng câu, có thể xuất/nhập câu hỏi của nhiều slide cùng lúc qua hộp thoại **Quản lý câu hỏi slide**.
-
-**Xuất:** tick các slide muốn xuất (có nút *Chọn tất cả* / *Bỏ chọn tất cả*), hệ thống tạo file Markdown theo mẫu `## Slide X: Tiêu đề`.
-
-**Nhập:** chọn **Chế độ import**:
-
-| Chế độ | Tác dụng |
-|---|---|
-| **Cập nhật** | Ghi đè câu hỏi hiện có của slide |
-| **Thêm** | Thêm câu hỏi mới vào slide, giữ nguyên câu cũ |
-
-Slide nào ghi trong file mà không tồn tại sẽ bị đánh dấu *(không tồn tại)* và bỏ qua.
-
-#### E. Nhúng video vào slide
-
-Có thể gắn link video vào slide. Trình phát tích hợp sẵn nút **Lùi 10s**, **Tới 10s**, **Phóng to**.
-
-:::tip
-Một số nguồn video chặn nhúng. Khi đó hệ thống hiện dòng **"Video không hiển thị?"** kèm link mở ở tab mới — sinh viên vẫn xem được.
-:::
-
-#### F. Chèn / xoá slide tại vị trí bất kỳ
-
-Trong lúc soạn, có thể **chèn hoặc xoá slide ở giữa bài**, không phải chỉ thêm ở cuối. Hệ thống cũng đã chặn các cách "lách" qua slide bắt buộc — sinh viên phải trả lời đúng đủ số câu mới đi tiếp được.
-
-</Draft>
 
 ---
 
-## 3. Giáo viên giảng dạy
+## 3. Giảng viên giảng dạy: vận hành lớp học
 
-Phân hệ này dành cho việc vận hành lớp học, giao nhiệm vụ và quản lý tiến độ.
+### 3.1. Thiết lập thời gian đợt học
 
-### 3.1. Thiết lập deadline cho Học phần
-Thay vì thiết lập lẻ tẻ, giảng viên có thể áp dụng deadline đồng loạt cho tất cả các lớp thuộc học phần đó.
-- Chọn học phần muốn thiết lập.
-- Cài đặt thời gian bắt đầu và kết thúc.
-- Áp dụng cho toàn bộ các lớp đang tham gia học phần này.
+Trong học phần, bấm **Thiết lập** ở góc trên bên phải. Hộp thoại **Thiết lập thời gian học** cho năm học, kỳ, đợt đang chọn:
 
-![Giao diện thiết lập deadline cho học phần](/img/gif-new/deadlinehp.gif)
+- **Thời gian bắt đầu đợt học** và **Thời gian kết thúc đợt học**.
+- Danh sách **các lớp học phần bạn đang dạy trong đợt này**. Thời gian được áp dụng cho tất cả các lớp đó.
 
-<p style={{ textAlign: 'center' }}>
-  <em>Giao diện thiết lập deadline cho toàn bộ học phần.</em>
-</p>
+Bấm **Lưu**.
 
-### 3.2. Thiết lập deadline cho Trợ giảng (Từng lớp)
-Cho phép linh hoạt thời gian với từng đối tượng lớp học cụ thể:
-- Chọn lớp học cụ thể.
-- Thiết lập deadline cho từng trợ giảng (bài học) trong lớp đó.
-- Có thể sử dụng tính năng **tự động lên lịch** để hệ thống tự chia thời gian cho các chương/bài tiếp theo mà không cần làm thủ công từng cái.
-
-![Giao diện thiết lập deadline cho lớp học](/img/gif-new/deadlinetg.gif)
+![Hộp thoại Thiết lập thời gian học](/img/GV_img/v2_thietlap_dothoc.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện thiết lập deadline chi tiết cho từng lớp.</em>
+  <em>Hộp thoại Thiết lập thời gian học, áp dụng cho 3 lớp giảng viên đang dạy.</em>
 </p>
 
-### 3.3. Giảng viên tạo bài tập thủ công
-**1. Cấu hình và Tạo đề bài (Assignment Configuration)**
+### 3.2. Đặt deadline cho trợ giảng
 
-Cho phép giảng viên thiết lập các bài tập dạng tự luận hoặc nộp file đính kèm.
+Bấm **biểu tượng đồng hồ** trên thẻ trợ giảng. Hộp thoại deadline có các thẻ theo nội dung của trợ giảng: **Bài giảng**, **Bài tập AI**, **Bài tập**, **Bài giảng Blended** (thẻ chỉ hiện khi trợ giảng có nội dung đó).
 
-**Thông tin chung**
-- Giảng viên nhập tiêu đề bài tập, thời gian làm bài (phút) và tổng điểm.
+Với mỗi lớp trong danh sách:
 
-**Nội dung câu hỏi**
-- Hệ thống hỗ trợ tạo nhiều câu hỏi trong một đề.
-- Mỗi câu hỏi cho phép nhập nội dung văn bản và đính kèm file đề bài (PDF, hình ảnh) để sinh viên tham khảo.
-- Thiết lập thang điểm riêng cho từng câu.
+| Mục | Ghi chú |
+|---|---|
+| **Bắt đầu** / **Kết thúc** | Thời gian mở và hạn hoàn thành. Nút bên cạnh để sao chép nhanh sang lớp khác |
+| **Tự động lên lịch cho các chương tiếp theo** | Tick rồi nhập **Số ngày** (ngày/chương): hệ thống tự tính deadline cho các trợ giảng tiếp theo theo khoảng cách đó |
+| **Deadline riêng** | Bấm **Thêm** để đặt deadline khác cho một vài sinh viên (xem 3.4) |
 
-**Lưu trữ**
-- Sau khi cấu hình xong, bài tập được lưu vào danh sách bài tập.
-- Giảng viên có thể bật/tắt trạng thái hiển thị cho sinh viên.
+Bấm **Lưu thay đổi (n)** (n là số thay đổi chưa lưu). **Khôi phục** để bỏ các thay đổi.
 
-![Giao diện tạo bài tập ](/img/GV_img/GV_taobaitap.jpg)
+![Hộp thoại đặt deadline](/img/GV_img/v2_deadline.png)
 
 <p style={{ textAlign: 'center' }}>
-
-  <em>Giao diện tạo bài tập.</em>
-
+  <em>Hộp thoại đặt deadline, thẻ Bài giảng, cho 3 lớp.</em>
 </p>
 
-![Giao diện quản lý danh sách bài tập ](/img/GV_img/GV_dsachbaitap.jpg)
-
-<p style={{ textAlign: 'center' }}>
-
-  <em>Giao diện quản lý danh sách bài tập.</em>
-
-</p>
-
-**2. Quản lý danh sách bài nộp (Submission Management)**
-
-**Hiển thị dạng bảng**
-- Liệt kê danh sách sinh viên với các cột thông tin:
-  - Tên sinh viên
-  - Email
-  - Lớp
-  - Tên đề bài
-  - Thời gian nộp
-
-**Trạng thái bài làm**
-- Hiển thị rõ ràng trạng thái bài làm (ví dụ: *Chờ chấm*) để giảng viên biết cần xử lý bài nào.
-
-**Thao tác**
-- Nút chức năng **Chấm bài** cho phép truy cập trực tiếp vào giao diện chấm điểm chi tiết của từng sinh viên.
-
-![Giao diện quản lý danh sách bài nộp](/img/GV_img/GV_qlydanhsachlambai.jpg)
-
-<p style={{ textAlign: 'center' }}>
-
-  <em>Giao diện quản lý danh sách bài nộp.</em>
-
-</p>
-
-**3. Giao diện Chấm điểm & Phản hồi (Grading Interface & Feedback)**
-
-**Bố cục màn hình (Split View Layout)**
-
-**Panel Trái – Thông tin & Nhập liệu**
-- Hiển thị nội dung câu hỏi và file đề bài gốc.
-- Hiển thị câu trả lời của sinh viên và danh sách file sinh viên đã nộp.
-- Khu vực nhập điểm (*Score Input*) và ô nhập nhận xét/góp ý (*Feedback*) cho từng câu hỏi.
-
-**Panel Phải – File Previewer (Xem trước tài liệu)**
-- Hiển thị nội dung file bài làm của sinh viên (PDF, hình ảnh).
-- Khi giảng viên nhấp vào file đính kèm ở Panel Trái, nội dung sẽ lập tức hiển thị chi tiết tại Panel Phải.
-- Giảng viên không cần tải file về máy, giúp việc đối chiếu và chấm điểm diễn ra liền mạch.
-
-**Cập nhật kết quả**
-- Hệ thống tự động tính tổng điểm dựa trên các điểm thành phần đã nhập.
-- Nút **Lưu điểm** sẽ ghi nhận kết quả vào hệ thống và cập nhật trạng thái bài làm của sinh viên sang **Đã chấm**.
-
-![Giao diện chấm điểm & nhận xét](/img/GV_img/GV_Chamdiem.jpg)
-
-<p style={{ textAlign: 'center' }}>
-
-  <em>Giao diện chấm điểm & nhận xét.</em>
-
-</p>
-
-<Draft>
-
-**4. Giới hạn tệp sinh viên nộp**
-
-- Định dạng cho phép: **JPG, PNG, PDF, XLSX**.
-- Dung lượng: tối đa **5 MB cho mỗi câu hỏi**.
-
-:::tip
-Nếu môn học cần nộp bảng tính, hãy nói rõ trong đề là nộp `.xlsx` — hệ thống đã hỗ trợ sẵn định dạng này.
+:::caution
+- Lớp mà giảng viên chỉ **giám sát** hiện nhãn *Giám sát · chỉ xem* và không sửa được.
+- Hộp thoại **không đóng** khi bấm ra ngoài. Nếu còn thay đổi chưa lưu mà bấm ✕, hệ thống hỏi lại; chọn **Tiếp tục chỉnh sửa** để quay lại.
 :::
 
-**5. Yêu cầu sinh viên nộp lại**
+### 3.3. Chấm bài tập thủ công
 
-Khi chấm mà thấy bài nộp sai yêu cầu hoặc file hỏng, giảng viên có thể trả bài về:
+Trên thẻ trợ giảng, bấm **Bài tập**. Giảng viên thấy 2 thẻ:
 
-1. Mở màn hình chấm của sinh viên đó.
-2. Bấm **Yêu cầu nộp lại**.
-3. Trạng thái bài chuyển thành **Yêu cầu nộp lại**, sinh viên thấy thông báo *"Giáo viên yêu cầu nộp lại"* và được nộp lại.
+- **Đề bài**: xem đề, gán đề cho lớp mình dạy.
+- **Danh sách sinh viên**: danh sách bài nộp.
 
-**6. Các trạng thái bài nộp**
+**Danh sách bài nộp** gồm các cột: *Sinh viên · Email · Lớp · Đề bài · Trạng thái · Nộp lúc · Điểm · Lần nộp · Người chấm · Thao tác*. Lọc theo lớp ở ô **Tất cả lớp**.
+
+![Danh sách bài nộp](/img/GV_img/v2_baitap_dsnop.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Danh sách bài nộp, có một bài đang Chờ chấm.</em>
+</p>
+
+Bấm **Chấm bài**. Màn hình chấm gồm:
+
+- Thông tin sinh viên, lớp, bài tập, **thời gian nộp**, **tình trạng nộp** (*Đúng hạn* hoặc nộp muộn bao lâu).
+- Từng câu: đề bài, **câu trả lời của sinh viên**, **file đính kèm** (bấm để xem trước ngay bên cạnh, không cần tải về), ô **Điểm** (tối đa theo điểm câu) và ô **Nhận xét**.
+- Ô **Nhận xét chung**.
+- Dòng **Tổng điểm đã chấm** tự cộng.
+
+Bấm **Lưu điểm**. Trạng thái bài chuyển sang **Đã chấm**, sinh viên thấy điểm và nhận xét.
+
+![Màn hình chấm bài](/img/GV_img/v2_baitap_chamdiem.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Màn hình chấm bài: đã chấm 8,5/10 điểm, cột trái chuyển sang Đã chấm.</em>
+</p>
+
+**Yêu cầu nộp lại**: khi bài sai yêu cầu hoặc file hỏng, bấm **Yêu cầu nộp lại**. Sinh viên thấy thông báo *"Giáo viên yêu cầu nộp lại"* và được nộp lại.
 
 | Trạng thái | Ý nghĩa |
 |---|---|
@@ -678,232 +647,85 @@ Khi chấm mà thấy bài nộp sai yêu cầu hoặc file hỏng, giảng viê
 | **Đã chấm** | Đã có điểm |
 | **Yêu cầu nộp lại** | Giảng viên trả bài, chờ sinh viên nộp lại |
 
-Bảng danh sách bài nộp có thêm các cột **Lần nộp** và **Người chấm** để theo dõi khi bài được nộp nhiều lần.
-
-**7. Sinh viên nộp muộn và rút bài**
-
-- Quá hạn mà vẫn nộp, sinh viên phải xác nhận qua hộp thoại **Nộp bài muộn** ghi rõ đã muộn bao lâu và cảnh báo có thể bị trừ điểm.
-- Sinh viên cũng có thể **rút bài sau khi hết hạn** để nộp lại bản khác.
-
-Cột **Tình trạng nộp** trong màn hình chấm hiển thị **Đúng hạn** hoặc số thời gian nộp muộn, giúp giảng viên quyết định trừ điểm.
-
-</Draft>
-
-<Draft>
-
-### 3.4. Tự động lên lịch deadline theo số ngày
-
-Khi thiết lập deadline cho từng trợ giảng của một lớp, thay vì nhập tay từng bài, có thể để hệ thống chia đều:
-
-1. Nhập **thời gian bắt đầu** của trợ giảng đầu tiên.
-2. Nhập **Số ngày** ở ô *ngày/chương*.
-3. Hệ thống tự tính deadline cho toàn bộ các chương còn lại theo khoảng cách đó.
-
-Các nút **Sao chép thời gian bắt đầu** / **Sao chép thời gian kết thúc** cho phép chép nhanh mốc thời gian từ dòng này sang dòng khác.
-
-:::caution
-Hộp thoại deadline **không đóng** khi bấm ra ngoài. Nếu còn thay đổi chưa lưu và bấm nút ✕, hệ thống sẽ hỏi lại — chọn **Tiếp tục chỉnh sửa** để quay lại.
+:::note
+- Sinh viên nộp file **JPG, PNG, PDF, XLSX**, tối đa **5 MB mỗi câu**.
+- Trước khi giảng viên chấm, sinh viên có thể **Rút bài để sửa lại**.
+- Nộp quá hạn, sinh viên phải xác nhận qua hộp thoại **Nộp bài muộn**.
+- Giảng viên giám sát thấy dòng *"Bạn là giám sát lớp này · chỉ xem, không chấm điểm"*.
 :::
 
-![Hộp thoại thiết lập deadline cho lớp](/img/GV_img/GV_deadline_dialog.png)
+### 3.4. Deadline riêng cho từng sinh viên
+
+Dùng khi một vài sinh viên được gia hạn (ốm, đi thi đấu, học bù...) mà không muốn đổi deadline của cả lớp.
+
+1. Trong hộp thoại deadline, ở lớp cần chỉnh, mở **Deadline riêng** → **Thêm**.
+2. Chọn sinh viên.
+3. Nhập **Bắt đầu** và **Kết thúc** riêng.
+4. **Lưu thay đổi**.
+
+Sinh viên có deadline riêng được đánh dấu chấm vàng (*Đang có override*). Mọi tính toán của sinh viên đó (điểm tự học, nộp đúng hạn/muộn) dùng deadline riêng.
+
+### 3.5. Nhắc hạn nộp tự động
+
+Hệ thống tự gửi nhắc khi gần đến hạn của **bài tập AI** và **bài tập thủ công**, với điều kiện trợ giảng đang bật và lớp đã có deadline. Thẻ bài tập của sinh viên hiện **Sắp tới hạn nộp** hoặc **Đã quá hạn**.
+
+### 3.6. Công cụ khi đang giảng trên slide
+
+Đây là các công cụ dùng **trong lúc đứng lớp**, trên màn hình **Bài giảng AI**.
+
+**Chọn lớp trước khi giảng.** Ở góc trên bên phải có ô **chọn lớp**. Mọi số liệu dưới đây đều tính theo lớp. Chưa chọn lớp thì các nút mờ đi và hiện nhắc *"Chọn lớp trước khi giảng bài"*.
+
+![Màn hình Bài giảng AI khi đang giảng](/img/GV_img/GV_thanhcongcu_slide.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Hộp thoại thiết lập deadline cho lớp.</em>
+  <em>Màn hình Bài giảng AI: ô chọn lớp ở trên, các nút thao tác ở thanh dưới.</em>
 </p>
 
-{/* 📸 CẦN CHỤP — GỘP 2 ẢNH + 1 VIDEO. Mở hộp thoại thiết lập deadline của một lớp, cuộn sao cho thấy cùng lúc: ô "Số ngày / ngày-chương", các nút Sao chép thời gian, và phần "Chọn học sinh & set deadline" có ít nhất 1 sinh viên mang nhãn "Đang có override". */}
+**Kiến thức mờ.** Khi tự học, sinh viên bấm **Chưa hiểu** ở slide và mô tả phần chưa nắm được. Nút **Kiến thức mờ (n)** trên thanh công cụ hiện số ghi chú của slide hiện tại; bấm vào để xem hộp thoại **Nội dung cần giải thích thêm**. Danh sách này **ẩn danh tính** sinh viên. Trước buổi học, lướt các slide có nhiều Kiến thức mờ để biết cần giảng kỹ chỗ nào.
 
-### 3.5. Deadline riêng cho từng sinh viên
-
-Dùng khi một vài sinh viên được gia hạn (ốm, đi thi đấu, học bù…) mà không muốn đổi deadline của cả lớp.
-
-1. Trong hộp thoại thiết lập deadline của lớp, mở phần **Chọn học sinh & set deadline**.
-2. Tick sinh viên cần gia hạn.
-3. Nhập **Bắt đầu** và **Kết thúc** riêng cho sinh viên đó.
-4. Lưu.
-
-Sinh viên đang có deadline riêng sẽ hiện nhãn **Đang có override**. Mọi tính toán (điểm tự học, trạng thái nộp đúng hạn/muộn) của sinh viên đó dùng deadline riêng, các bạn khác vẫn theo deadline lớp.
-
-### 3.6. Nhắc hạn nộp tự động
-
-Hệ thống tự nhắc sinh viên khi gần đến hạn của **bài tập AI** và **bài tập thủ công**. Trên thẻ bài tập của sinh viên hiển thị **Sắp tới hạn nộp** hoặc **Đã quá hạn**. Giảng viên không phải bật gì thêm, chỉ cần đã thiết lập deadline.
-
-</Draft>
-
-## 4. Phân tích, Quản lý Lớp học và Học phần
-
-Chức năng này cung cấp cho giảng viên cái nhìn toàn diện từ danh sách lớp học, báo cáo tổng quan về học phần cho đến chi tiết tiến độ học tập của từng sinh viên.
-
-### 4.1. Quản lý Lớp học và Thành viên
-
-Giảng viên có thể xem danh sách các **`Lớp học`** có trong hệ thống, tìm kiếm lớp theo tên và quản lý thành viên trong lớp.
-
-![Giao diện danh sách Lớp](/img/GV_img/GV_lophoc.png)
+![Hộp thoại Nội dung cần giải thích thêm](/img/GV_img/GV_kienthucmo_dialog.png)
 
 <p style={{ textAlign: 'center' }}>
-
-  <em>Giao diện danh sách Lớp học.</em>
-
+  <em>Hộp thoại Nội dung cần giải thích thêm.</em>
 </p>
 
-- **Danh sách thành viên**: Xem thông tin chi tiết các sinh viên thuộc lớp học, bao gồm các thông tin định danh cần thiết.
-
-![Giao diện quản trị danh sách sinh viên trong lớp học](/img/GV_img/GV_dsachlop.png)
-
-<p style={{ textAlign: 'center' }}>
-
-  <em>Giao diện quản trị danh sách sinh viên trong lớp học.</em>
-
-</p>
-
-### 4.2. Phân tích số liệu (Analytics)
-
-Giao diện cung cấp các báo cáo trực quan dưới dạng biểu đồ, giúp giảng viên đánh giá hiệu quả giảng dạy và mức độ tiếp thu kiến thức của sinh viên theo Học phần hoặc theo từng Lớp.
-
-![Giao diện Phân tích học phần](/img/GV_img/GV_phantichhocphan.png)
-
-<p style={{ textAlign: 'center' }}>
-
-  <em>Dashboard Phân tích học phần.</em>
-
-</p>
-
-#### A. Bộ lọc dữ liệu
-
-Hệ thống hỗ trợ lọc dữ liệu đa chiều để xem báo cáo chính xác:
-
-- **Mã phân tích**: Chọn mã phân tích cụ thể.
-
-- **Phạm vi lọc**: Theo Nhóm sinh viên, Mã học phần, Lớp học cụ thể, hoặc theo từng Trợ giảng AI.
-
-#### B. Các biểu đồ phân tích quan trọng
-
-1.  **Phân bổ điểm số (Biểu đồ đường)**:
-
-    - Thể hiện sự phân bố điểm của sinh viên trên thang điểm 1–10.
-
-    - Giúp giảng viên nhận biết mức độ phân hóa trình độ trong lớp (lệch trái, lệch phải hay phân phối chuẩn).
-
-2.  **Tiến độ học theo trợ giảng (Biểu đồ thanh ngang)**:
-
-    - Thể hiện phần trăm hoàn thành nội dung của các trợ giảng trong học phần.
-
-    - Màu đậm: Tỷ lệ hoàn thành; Màu xám: Phần chưa hoàn thành.
-
-3.  **Tỷ lệ tham gia làm bài (Biểu đồ thanh)**:
-
-    - So sánh tỷ lệ **Đã làm** (xanh lá) và **Chưa làm** (xám) bài tập/kiểm tra giữa các lớp.
-
-4.  **Điểm trung bình (Biểu đồ cột)**:
-
-    - So sánh điểm trung bình giữa các lớp trong cùng một học phần để đánh giá chênh lệch năng lực.
-
-5.  **Phân tích chi tiết theo Lớp**:
-
-    - Hiển thị số lượng sinh viên, số lượng người tương tác và điểm số trung bình chi tiết cho từng lớp học cụ thể.
-
-![Giao diện Phân tích Lớp](/img/GV_img/GV_phantichlop.png)
-
-<p style={{ textAlign: 'center' }}>
-
-  <em>Giao diện Phân tích chi tiết theo Lớp.</em>
-
-</p>
-
-### 4.3. Giám sát chi tiết (Monitoring)
-
-Khác với Phân tích (dạng biểu đồ tổng quan), giao diện **Giám sát** cung cấp dữ liệu chi tiết dạng danh sách (Table) về tiến độ, điểm số và trạng thái làm bài của từng sinh viên cụ thể.
-
-![Giao diện Giám sát cho giảng viên](/img/GV_img/GV_giamsat.png)
-
-![Giao diện Giám sát cho giảng viên](/img/GV_img/GV_giamsat2.png)
-
-<p style={{ textAlign: 'center' }}>
-
-  <em>Giao diện Giám sát tiến độ và điểm số.</em>
-
-</p>
-
-#### A. Công cụ lọc tìm kiếm
-
-Giảng viên có thể tìm kiếm sinh viên hoặc nhóm sinh viên cụ thể thông qua: Tên, Email, Lớp, Trợ giảng, Học phần.
-
-#### B. Giám sát kết quả bài tập
-
-Hệ thống phân loại và hiển thị chi tiết:
-
-1.  **Danh sách sinh viên đã làm bài**:
-
-    - Hiển thị: Họ tên, Email, Lớp.
-
-    - Kết quả: Điểm cao nhất, Tổng hợp điểm các lần làm.
-
-    - Trạng thái: Đã hoàn thành hoặc Đang làm.
-
-2.  **Danh sách sinh viên chưa làm bài**:
-
-    - Giúp giảng viên nhanh chóng nhắc nhở các sinh viên chưa tham gia hoạt động.
-
-3.  **Bảng tổng kết điểm môn học**:
-
-    - Cung cấp cái nhìn toàn cảnh về điểm số của sinh viên qua tất cả các bài tập.
-
-    - Cột **avg_score_overall**: Điểm trung bình tất cả các bài.
-
-    - Các cột chi tiết: Điểm số của từng bài tập thành phần.
-
-#### C. Giám sát quá trình Tự học
-
-Tính năng này giúp giảng viên theo dõi nỗ lực tự học của sinh viên ngoài giờ lên lớp.
-
-- Dữ liệu được tính toán dựa trên: Số slide đã xem, thời gian học thực tế so với deadline.
-
-- Giảng viên có thể xem tiến độ này theo từng sinh viên hoặc trung bình của cả lớp.
-
-    
-
-![Giao diện Giám sát tự học](/img/GV_img/GV_giamsattuhoc.png)
-<p style={{ textAlign: 'center' }}>
-
-  <em>Giao diện Giám sát hoạt động tự học.</em>
-
-</p>
-
-**Bảng điểm**
-
-Chức năng **Bảng điểm** cho phép giảng viên và trợ giảng theo dõi, quản lý kết quả học tập của sinh viên theo từng lớp học phần một cách trực quan và tập trung. Bảng hiển thị đầy đủ thông tin sinh viên cùng các thành phần điểm được hệ thống tự động tổng hợp và tính toán.
-
-Trong đó, **Điểm tự học** là điểm chuyên cần của sinh viên, được hệ thống **tính dựa trên tiến độ xem slide bài giảng và thời hạn (deadline)** theo công thức đã được quy định.
-
-**Điểm trung bình các bài tập** là điểm trung bình của toàn bộ các bài tập mà sinh viên đã thực hiện trong **phần Bài tập** của từng bài giảng thuộc học phần. Điểm số này được hệ thống tổng hợp tự động từ kết quả chấm điểm của các bài tập thành phần, giúp giảng viên nhanh chóng đánh giá mức độ nắm vững kiến thức và khả năng vận dụng của sinh viên.
-
-Chức năng Bảng điểm hỗ trợ lọc dữ liệu theo lớp học phần, sinh viên và email, đồng thời cho phép xuất dữ liệu và chỉnh sửa khi cần thiết, góp phần tối ưu hóa công tác quản lý và đánh giá kết quả học tập.
-
-<Draft>
-
-:::info
-Bảng điểm nay đã có thêm **Điểm giữa kỳ**, **Điểm cuối kỳ**, **Điểm tổng kết**, các **cột nhập tay**, **cột điểm Nhóm dự án** và chức năng **Đẩy điểm lên IU**. Xem đầy đủ ở **mục 7. Điểm số**.
-:::
-
-</Draft>
-
-![Giao diện bảng điểm của sinh viên theo lớp](/img/GV_img/GV_diemso.png)
-
-<p style={{ textAlign: 'center' }}>
-
-  <em>Giao diện bảng điểm của sinh viên theo lớp.</em>
-
-</p>
-
-  **Công thức tính điểm tự học**
-
-      Hệ thống tự động tính toán điểm tự học của sinh viên dựa trên tiến độ xem slide và thời hạn (deadline) đã được thiết lập. Công thức áp dụng hệ số giảm điểm đối với các nội dung hoàn thành muộn.
-
-      ![Công thức tính điểm tự học](/img/GV_img/image.png)
+**Tỉ lệ trả lời đúng theo slide.** Nút này hiện tỉ lệ trả lời đúng của cả lớp ở slide hiện tại, màu thay đổi theo tỉ lệ. Bấm vào để xem bảng *Sinh viên · Đúng · Tổng · Tỉ lệ*.
 
 ---
 
-<Draft>
+## 4. Theo dõi lớp học
+
+### 4.1. Lớp học và thành viên
+
+Menu **Lớp học phần** liệt kê các lớp giảng viên dạy hoặc giám sát. Mở lớp → **Thành viên** để xem danh sách sinh viên.
+
+### 4.2. Phân tích
+
+Biểu đồ trực quan theo học phần hoặc theo lớp: phân bổ điểm, tiến độ học theo trợ giảng, tỉ lệ làm bài, điểm trung bình giữa các lớp. Dùng các ô lọc phía trên (mã phân tích, nhóm, học phần, lớp, trợ giảng) để thu hẹp dữ liệu.
+
+![Dashboard Phân tích học phần](/img/GV_img/GV_phantichhocphan.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Dashboard Phân tích học phần.</em>
+</p>
+
+### 4.3. Giám sát
+
+Khác với Phân tích (biểu đồ), mục **Giám sát** trong học phần cho dữ liệu dạng bảng của từng sinh viên:
+
+- **Kết quả bài tập**: sinh viên đã làm (điểm cao nhất, các lần làm, trạng thái) và sinh viên chưa làm.
+- **Bảng tổng kết điểm**: điểm từng bài và trung bình.
+- **Tự học**: số slide đã xem, thời gian học so với deadline.
+
+Lọc theo tên, email, lớp, trợ giảng, học phần.
+
+![Giao diện Giám sát](/img/GV_img/GV_giamsat.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Giao diện Giám sát tiến độ và điểm số.</em>
+</p>
+
+---
 
 ## 5. Hỏi – đáp trực tiếp trên lớp
 
@@ -918,21 +740,25 @@ Có **2 nơi** khởi động hỏi đáp trên lớp:
 
 Phía sinh viên, cả hai trường hợp đều vào cùng một chỗ: menu **Trả lời câu hỏi**.
 
+:::tip
+Lượt gọi trả lời được dùng để tính **Điểm trợ giảng** trong điểm chuyên cần (xem mục 7.3). Sinh viên được gọi mà không trả lời lần nào sẽ bị tính là *không tham gia* trợ giảng đó.
+:::
+
 ### 5.1. Hỏi từ slide bài giảng
 
 1. Mở **Bài giảng AI** của trợ giảng, chọn lớp ở ô góc trên bên phải, rồi chuyển đến slide muốn hỏi.
-2. Bấm nút **Hỏi trên lớp** (viền xanh lá) ở thanh dưới cùng. Màn hình chuyển sang chế độ hỏi đáp toàn màn hình, tiêu đề ghi *Câu hỏi trắc nghiệm (Câu hỏi của Slide x/31)*.
+2. Bấm nút **Hỏi trên lớp** (viền xanh lá) ở thanh dưới cùng. Màn hình chuyển sang chế độ hỏi đáp toàn màn hình.
 3. Cột điều khiển bên trái:
-   - **Ô chọn lớp** — lớp sẽ nhận câu hỏi.
-   - **Ô chọn đối tượng** — mặc định là **Tất cả (n sinh viên)**; mở ra để chỉ định một sinh viên cụ thể, hoặc bấm nút 🔄 bên cạnh để **bốc ngẫu nhiên** một sinh viên.
-   - **Thời gian** — thời gian trả lời của câu này, ví dụ *Thời gian: 10 giây*. Bấm ⚙ để mở **Cấu hình ngưỡng điểm**, bấm 🔊 để bật/tắt âm thanh.
-   - **Tự động** — tick để hệ thống tự chuyển sang câu tiếp theo sau mỗi lượt.
-   - Khối **CHẾ ĐỘ HIỂN THỊ** — cấu hình nghe audio, xem mục 5.4.
-4. Bấm **Giao bài** (nút xanh lá ở góc dưới bên phải) để phát câu hỏi xuống máy sinh viên.
+   - **Ô chọn lớp**: lớp sẽ nhận câu hỏi.
+   - **Ô chọn đối tượng**: mặc định **Tất cả (n sinh viên)**; mở ra để chỉ định một sinh viên, hoặc bấm 🔄 để **bốc ngẫu nhiên**.
+   - **Thời gian**: thời gian trả lời. Bấm ⚙ để mở **Cấu hình ngưỡng điểm**, bấm 🔊 để bật/tắt âm thanh.
+   - **Tự động**: tick để tự chuyển sang câu tiếp theo sau mỗi lượt.
+   - Khối **CHẾ ĐỘ HIỂN THỊ**: cấu hình nghe audio, xem mục 5.4.
+4. Bấm **Giao bài** để phát câu hỏi xuống máy sinh viên.
 5. Trong lúc chờ, màn hình hiện số sinh viên đã trả lời kèm đồng hồ đếm ngược.
-6. Hết lượt, kết quả từng sinh viên hiện ngay bên dưới câu hỏi. Bấm **Đổi câu hỏi** để chuyển câu khác, hoặc **Phản hồi** để báo lỗi câu hỏi.
+6. Hết lượt, kết quả từng sinh viên hiện ngay bên dưới. Bấm **Đổi câu hỏi** để chuyển câu khác, hoặc **Phản hồi** để báo lỗi câu hỏi.
 
-![Bảng Hỏi đáp tương tác trên slide, đang trong một lượt gọi](/img/GV_img/GV_hoitrenlop_panel.png)
+![Bảng Hỏi đáp tương tác trên slide](/img/GV_img/GV_hoitrenlop_panel.png)
 
 <p style={{ textAlign: 'center' }}>
   <em>Bảng Hỏi đáp tương tác trên slide, đang trong một lượt gọi.</em>
@@ -940,49 +766,41 @@ Phía sinh viên, cả hai trường hợp đều vào cùng một chỗ: menu *
 
 ### 5.2. Gọi trả lời từ Bài tập AI
 
-Mở **Bài tập** của trợ giảng. Với tài khoản giảng viên sẽ có 3 thẻ:
+Mở **Bài tập AI** của trợ giảng. Với tài khoản giảng viên sẽ có 3 thẻ:
 
 | Thẻ | Nội dung |
 |---|---|
-| **Bài tập AI** | Xem, sửa, duyệt đề như bình thường |
+| **Bài tập AI** | Xem, sửa, duyệt đề |
 | **Gọi trả lời** | Hỏi trực tiếp trên lớp |
 | **Thống kê trả lời** | Điểm và thời gian trả lời của từng sinh viên |
 
-**Thiết lập một lượt gọi** — ở thẻ **Gọi trả lời**, cột trái là bảng điều khiển:
+**Thiết lập một lượt gọi**, ở thẻ **Gọi trả lời**:
 
 | Thiết lập | Ghi chú |
 |---|---|
 | **Chọn lớp** | Lớp học phần sẽ nhận câu hỏi |
-| **Chọn bộ đề** | Một trong các bộ đề đã tạo của trợ giảng |
-| **Chọn câu hỏi** | Có nút 🔄 bên cạnh để **lấy ngẫu nhiên** một câu |
-| **Cả lớp / tên sinh viên** | Có nút 🔄 để **bốc ngẫu nhiên** một sinh viên |
+| **Chọn bộ đề** | Một trong các đề đã tạo của trợ giảng |
+| **Chọn câu hỏi** | Nút 🔄 để **lấy ngẫu nhiên** một câu |
+| **Cả lớp / tên sinh viên** | Nút 🔄 để **bốc ngẫu nhiên** một sinh viên |
 | **Thời gian** | Thời gian trả lời của câu đang chọn |
 | ⚙️ **Cấu hình ngưỡng** | Mở bảng cấu hình thời gian và ngưỡng điểm (xem 5.3) |
 | 🔊 | Bật/tắt âm thanh báo hiệu |
 
-![Bảng điều khiển thẻ Gọi trả lời, có bật Tự động chuyển câu](/img/GV_img/GV_goitraloi_panel.png)
+![Bảng điều khiển thẻ Gọi trả lời](/img/GV_img/GV_goitraloi_panel.png)
 
 <p style={{ textAlign: 'center' }}>
   <em>Bảng điều khiển thẻ Gọi trả lời, có bật Tự động chuyển câu.</em>
 </p>
 
-**Tự động chuyển câu** — tick ô này để hệ thống tự chạy liên tiếp nhiều câu:
+**Tự động chuyển câu**: tick để hệ thống tự chạy liên tiếp nhiều câu, chọn **Số câu** và **Thứ tự** (*Ngẫu nhiên* hoặc *Tuần tự*). Sau mỗi câu, hệ thống hiện đáp án đúng rồi tự đếm ngược sang câu tiếp theo.
 
-- **Số câu**: số câu sẽ hỏi trong loạt.
-- **Thứ tự**: **Ngẫu nhiên** hoặc **Tuần tự**.
-
-Sau mỗi câu, hệ thống hiện đáp án đúng rồi tự đếm ngược sang câu tiếp theo.
-
-**Kết quả và thống kê:**
-
-- Ngay dưới câu hỏi là bảng **Kết quả lượt gọi trả lời**: *Sinh viên · Câu trả lời · Kết quả · Điểm*. Sinh viên không trả lời hiện **Không trả lời**.
-- Thẻ **Thống kê trả lời** tổng hợp toàn phiên: *Sinh viên · Điểm · Thời gian*, cập nhật lại sau mỗi lượt hỏi.
+**Kết quả**: dưới câu hỏi là bảng **Kết quả lượt gọi trả lời** (*Sinh viên · Câu trả lời · Kết quả · Điểm*; sinh viên không trả lời hiện **Không trả lời**). Thẻ **Thống kê trả lời** tổng hợp toàn phiên.
 
 ### 5.3. Cấu hình thời gian và ngưỡng điểm
 
 Bấm ⚙️ **Cấu hình ngưỡng**. Cấu hình lưu **theo lớp**.
 
-**Thời gian trả lời tối đa (giây)** — đặt riêng cho từng dạng câu hỏi:
+**Thời gian trả lời tối đa (giây)**, riêng cho từng dạng:
 
 | Dạng | Áp dụng cho |
 |---|---|
@@ -990,24 +808,11 @@ Bấm ⚙️ **Cấu hình ngưỡng**. Cấu hình lưu **theo lớp**.
 | **Đúng / Sai** | Chỉ bài tập AI |
 | **Điền khuyết** | Chỉ bài tập AI |
 
-:::tip
-Bỏ trống ô Đúng/Sai hoặc Điền khuyết thì hệ thống dùng chung thời gian của Trắc nghiệm.
-:::
+Bỏ trống ô Đúng/Sai hoặc Điền khuyết thì dùng chung thời gian của Trắc nghiệm.
 
-**Ngưỡng điểm thưởng** — trả lời càng nhanh, điểm càng cao. Mỗi dòng là một cặp **Trả lời sau (giây) → Điểm đạt được**. Ví dụ:
+**Ngưỡng điểm thưởng**: trả lời càng nhanh, điểm càng cao. Mỗi dòng là một cặp **Trả lời sau (giây) → Điểm đạt được**, ví dụ 5 giây → 10 điểm, 10 giây → 8 điểm, 20 giây → 6 điểm.
 
-| Trả lời sau (giây) | Điểm đạt được |
-|---|---|
-| 5 | 10 |
-| 10 | 8 |
-| 20 | 6 |
-
-**Quy tắc bắt buộc** — sai một trong các điều này sẽ không lưu được:
-
-- Tối đa **10 ngưỡng**.
-- Cột thời gian phải **tăng dần**.
-- Cột điểm phải **giảm dần**.
-- Điểm nằm trong khoảng **1 – 10**.
+Quy tắc: tối đa **10 ngưỡng**; thời gian **tăng dần**; điểm **giảm dần**; điểm trong khoảng **1 – 10**.
 
 ![Hộp thoại Cấu hình ngưỡng điểm](/img/GV_img/GV_cauhinh_nguongdiem.png)
 
@@ -1017,27 +822,13 @@ Bỏ trống ô Đúng/Sai hoặc Điền khuyết thì hệ thống dùng chung
 
 ### 5.4. Chế độ nghe (audio)
 
-Dùng để luyện nghe hoặc để sinh viên không nhìn được chữ mà phải nghe hiểu. Khi bật, sinh viên chỉ thấy màn hình *"Nghe audio để trả lời"* — lựa chọn chỉ hiện ra sau khi giảng viên phát xong audio.
+Dùng để luyện nghe: khi bật, sinh viên chỉ thấy *"Nghe audio để trả lời"*, lựa chọn chỉ hiện ra sau khi giảng viên phát xong audio.
 
-**Tạo audio** — trong cột cấu hình của câu hỏi, khối **Chế độ hiển thị**:
+1. Trong khối **Chế độ hiển thị**, chọn **Giọng đọc**, bấm **Nghe thử**.
+2. Bấm **Tạo audio (câu này)** hoặc **Tạo audio (cả đề)**. Câu đã có audio hiện dấu ✓ xanh.
+3. Bật công tắc **Nghe câu hỏi** (ẩn đề) và/hoặc **Nghe đáp án trả lời** (ẩn lựa chọn).
 
-1. Chọn **Giọng đọc**, bấm **Nghe thử** để nghe câu mẫu.
-2. Bấm **Tạo audio (câu này)** cho một câu, hoặc **Tạo audio (cả đề)** cho toàn bộ bộ đề.
-3. Câu nào đã có audio sẽ hiện dấu ✓ xanh; chưa có sẽ hiện cảnh báo **"Chưa có audio"**.
-
-**Hai công tắc:**
-
-| Công tắc | Tác dụng |
-|---|---|
-| **Nghe câu hỏi** | Ẩn phần đề, sinh viên phải nghe |
-| **Nghe đáp án trả lời** | Ẩn các lựa chọn, sinh viên phải nghe |
-
-:::caution
-Chưa tạo audio thì **không bật được** công tắc — hệ thống sẽ nhắc bấm *Tạo audio (câu này)*.
-Câu Đúng/Sai và Điền khuyết không có audio riêng cho lựa chọn, nên bật công tắc nào cũng phát chung audio đề.
-:::
-
-Hết giờ, hệ thống tự đọc audio đáp án đúng lên loa của giảng viên. Có nút **Xóa audio câu này** nếu muốn tạo lại.
+Chưa tạo audio thì không bật được công tắc. Hết giờ, hệ thống tự đọc đáp án đúng. Có nút **Xóa audio câu này** để tạo lại.
 
 ![Khối Chế độ hiển thị và các nút tạo audio](/img/GV_img/GV_cauhinh_audio.png)
 
@@ -1047,23 +838,25 @@ Hết giờ, hệ thống tự đọc audio đáp án đúng lên loa của gi�
 
 ### 5.5. Việc cần dặn sinh viên
 
-Trước buổi học đầu tiên có dùng tính năng này, hãy dặn sinh viên:
+Trước buổi học đầu tiên có dùng tính năng này, dặn sinh viên:
 
 1. Đăng nhập hệ thống trên điện thoại hoặc laptop.
 2. Vào menu **Trả lời câu hỏi** ở thanh bên trái.
-3. Giữ nguyên màn hình đó — khi giảng viên bấm Gọi, câu hỏi sẽ tự hiện ra.
-
-</Draft>
+3. Giữ nguyên màn hình đó. Khi giảng viên bấm Giao bài, câu hỏi sẽ tự hiện ra.
 
 ---
 
-<Draft>
+## 6. Dự án nhóm
 
-## 6. Nhóm dự án
+Dùng cho học phần có đồ án/dự án làm theo nhóm: chia nhóm, giao đề tài, chấm nhiều đầu điểm, đưa điểm dự án vào bảng điểm và gửi danh sách đề tài cho Phòng khảo thí.
 
-Dùng cho các học phần có đồ án/dự án làm theo nhóm: chia nhóm, giao đề tài, chấm nhiều đầu điểm, và đưa điểm dự án vào bảng điểm tổng kết.
+**Đường đi:** menu **Lớp học phần** → chọn lớp → mục **Dự án nhóm**.
 
-**Đường đi:** Menu **Lớp học phần** → chọn lớp → thẻ **Nhóm dự án**.
+![Mục Dự án nhóm khi chưa có nhóm](/img/GV_img/v2_duannhom.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Mục Dự án nhóm khi lớp chưa có nhóm nào.</em>
+</p>
 
 ### 6.1. Khái niệm cần nắm
 
@@ -1071,11 +864,11 @@ Dùng cho các học phần có đồ án/dự án làm theo nhóm: chia nhóm, 
 |---|---|
 | **Nhóm** | Một nhóm sinh viên trong lớp, có mã nhóm, đề tài và trưởng nhóm |
 | **Đề tài dự án lớn** | Đề tài chung của cả nhóm (tên + link repo/folder/README) |
-| **Đầu điểm (dự án con)** | Một hạng mục chấm điểm. Mỗi đầu điểm là **một vị trí dùng chung cho toàn lớp** — thêm 1 đầu điểm là tất cả các nhóm đều có thêm |
-| **Loại điểm** | Đầu điểm đó sẽ được tính vào *Điểm bài tập* hay *Điểm giữa kỳ* |
+| **Đầu điểm (dự án con)** | Một hạng mục chấm điểm, **dùng chung cho toàn lớp**: thêm 1 đầu điểm là tất cả các nhóm đều có thêm |
+| **Loại điểm** | Đầu điểm đó được tính vào *Điểm bài tập* hay *Điểm giữa kỳ* |
 
 :::caution QUAN TRỌNG
-Đầu điểm là **dùng chung toàn lớp**, không phải riêng từng nhóm. Xoá đầu điểm cuối sẽ mất nội dung và điểm đã chấm ở vị trí đó của **tất cả các nhóm**.
+Xóa đầu điểm cuối sẽ mất nội dung và điểm đã chấm ở vị trí đó của **tất cả các nhóm**.
 :::
 
 ### 6.2. Tạo nhóm và xếp thành viên
@@ -1085,12 +878,12 @@ Dùng cho các học phần có đồ án/dự án làm theo nhóm: chia nhóm, 
 3. Chọn một thành viên và bấm **Đặt làm trưởng nhóm**.
 4. Nhập **Tên đề tài** và **Link đề tài (repo/folder/README)**.
 
-Có thể **Đổi mã nhóm** và xoá nhóm bất cứ lúc nào (có hỏi xác nhận).
+Có thể **Đổi mã nhóm** và xóa nhóm bất cứ lúc nào (có hỏi xác nhận).
 
-![Thẻ Nhóm dự án với một nhóm đang mở rộng](/img/GV_img/GV_nhomduan_danhsach.png)
+![Thẻ Dự án nhóm với một nhóm đang mở rộng](/img/GV_img/GV_nhomduan_danhsach.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Thẻ Nhóm dự án với một nhóm đang mở rộng.</em>
+  <em>Danh sách nhóm với một nhóm đang mở rộng.</em>
 </p>
 
 ### 6.3. Tạo đầu điểm (dự án con)
@@ -1098,34 +891,24 @@ Có thể **Đổi mã nhóm** và xoá nhóm bất cứ lúc nào (có hỏi x�
 Trong khối **Đầu điểm (dự án con)**:
 
 - **Thêm đầu điểm**: thêm một vị trí chấm mới cho tất cả các nhóm.
-- **Xoá đầu điểm cuối**: xoá vị trí cuối cùng (có cảnh báo mất dữ liệu).
-- Mỗi đầu điểm nhập được **Tên dự án con** và **Link dự án con**. Để trống tên thì hệ thống hiển thị *Đầu điểm số X*.
+- **Xóa đầu điểm cuối**: xóa vị trí cuối cùng (có cảnh báo mất dữ liệu).
+- Mỗi đầu điểm có **Tên dự án con** và **Link dự án con**. Để trống tên thì hiển thị *Đầu điểm số X*.
 
-Với mỗi đầu điểm, trả lời câu hỏi **"Đầu điểm này được tính vào loại điểm nào?"**:
+Với mỗi đầu điểm, chọn **"Đầu điểm này được tính vào loại điểm nào?"**:
 
 | Lựa chọn | Kết quả |
 |---|---|
-| **Điểm bài tập** | Đầu điểm hiện ra ở cấu hình *Điểm TB các bài tập* |
-| **Điểm giữa kỳ** | Đầu điểm hiện ra ở cấu hình *Điểm giữa kỳ* |
-| **Chưa chọn** | Không hiện ở cấu hình cột điểm nào — điểm chấm vẫn lưu nhưng không vào bảng điểm |
-
-:::caution
-Đầu điểm để **Chưa chọn** thì chấm xong cũng không được tính vào điểm tổng kết. Nhớ gán loại điểm trước khi chốt điểm học phần.
-:::
+| **Điểm bài tập** | Hiện ở cấu hình *Điểm TB các bài tập* |
+| **Điểm giữa kỳ** | Hiện ở cấu hình *Điểm giữa kỳ* |
+| **Chưa chọn** | Không hiện ở cấu hình nào; điểm vẫn lưu nhưng không vào bảng điểm |
 
 ### 6.4. Chấm điểm
 
-Bấm **Chấm điểm** trên nhóm cần chấm:
+Bấm **Chấm điểm** trên nhóm. Hộp thoại mở theo **từng đầu điểm**, phần **ĐIỂM TỪNG THÀNH VIÊN** có một ô điểm cho mỗi người (trưởng nhóm có dấu ⭐).
 
-Hộp thoại mở ra theo **từng đầu điểm** (tiêu đề ghi *Đầu điểm số n · Chấm điểm · tên nhóm*), phần **ĐIỂM TỪNG THÀNH VIÊN** liệt kê đủ thành viên kèm email và một ô điểm cho mỗi người. Trưởng nhóm có dấu ⭐ bên cạnh tên.
-
-- Nhập điểm cho từng thành viên, điểm hợp lệ nằm trong khoảng **0 – 10**.
-- Góc phải tiêu đề hiện số ô đã nhập, ví dụ *5/5*.
-- Bấm **Lưu** để ghi lại, **Hủy** để bỏ.
-
-:::tip
-Dùng phím **mũi tên lên/xuống** hoặc **Enter** để nhảy giữa các ô điểm, nhập nhanh hơn nhiều so với bấm chuột. Để trống ô = chưa có điểm (khác với 0 điểm).
-:::
+- Điểm hợp lệ từ **0 đến 10**. Để trống = chưa có điểm (khác 0 điểm).
+- Dùng phím **mũi tên lên/xuống** hoặc **Enter** để nhảy giữa các ô.
+- Bấm **Lưu**.
 
 ![Hộp thoại Chấm điểm nhóm dự án](/img/GV_img/GV_cham_diem_nhom.png)
 
@@ -1135,13 +918,11 @@ Dùng phím **mũi tên lên/xuống** hoặc **Enter** để nhảy giữa các
 
 ### 6.5. Bảng điểm tổng
 
-Chuyển từ **Danh sách nhóm** sang **Bảng điểm tổng** để xem toàn lớp dưới dạng bảng:
+Chuyển từ **Danh sách nhóm** sang **Bảng điểm tổng** để xem toàn lớp dạng bảng:
 
-- Mỗi đầu điểm là một cột **Điểm thứ n**.
-- Có thêm cột **Cộng** và **Trừ** để thưởng/phạt (giá trị 0 – 99, phải là số nguyên).
-- Bấm **Lưu điểm** để ghi lại; hệ thống hiện cảnh báo **"Có thay đổi chưa lưu"** nếu quên.
-- Bấm **Xuất Excel** để tải bảng điểm dự án về máy.
-- Ô nhập sai sẽ viền đỏ, phải sửa hết mới lưu được.
+- Mỗi đầu điểm là một cột **Điểm thứ n**, có thêm cột **Cộng** và **Trừ** (số nguyên 0 – 99).
+- Bấm **Lưu điểm**; hệ thống cảnh báo **"Có thay đổi chưa lưu"** nếu quên.
+- **Xuất Excel** để tải bảng điểm dự án.
 
 ![Bảng điểm tổng của các nhóm dự án](/img/GV_img/GV_bangdiem_tong_duan.png)
 
@@ -1149,96 +930,127 @@ Chuyển từ **Danh sách nhóm** sang **Bảng điểm tổng** để xem toà
   <em>Bảng điểm tổng của các nhóm dự án.</em>
 </p>
 
-### 6.6. Chốt dữ liệu (khoá không cho sinh viên sửa)
+### 6.6. Chốt dữ liệu
 
-Sinh viên tự nhập được tên đề tài và link. Khi đã chốt xong nội dung, giảng viên khoá lại:
+Sinh viên tự nhập được tên đề tài và link. Khi đã chốt nội dung, giảng viên khóa lại:
 
 1. Mở **Chốt dữ liệu**.
-2. **Chọn nhóm** — có nút *Chọn tất cả* / *Bỏ chọn tất cả*.
-3. **Chọn nội dung cần chốt** — **Đề tài dự án lớn** và/hoặc từng đầu điểm.
+2. **Chọn nhóm** (có *Chọn tất cả* / *Bỏ chọn tất cả*).
+3. **Chọn nội dung cần chốt**: **Đề tài dự án lớn** và/hoặc từng đầu điểm.
 4. Xác nhận.
 
-Sau khi chốt: **sinh viên không sửa được nữa, giảng viên vẫn sửa được**. Muốn mở lại thì làm y hệt và chọn mở khoá.
+Sau khi chốt, **sinh viên không sửa được, giảng viên vẫn sửa được**. Nhóm đang khóa có nhãn **Đã chốt**, chưa khóa có nhãn **Đang mở**.
 
-Ngoài ra, ở **Bảng điểm tổng** có thể **Khoá tất cả nhóm ở vị trí này** để chốt nhanh một cột. Nhóm đang khoá hiển thị nhãn **Đã chốt**, nhóm chưa khoá hiển thị **Đang mở**.
+### 6.7. Gửi danh sách đề tài cho Phòng khảo thí
 
-### 6.7. Đưa điểm dự án vào bảng điểm
+Bấm **Xuất / Gửi khảo thí DS đề tài**. Hộp thoại **Danh sách đề tài bài tập lớn** tạo file Excel theo mẫu của Phòng khảo thí: STT, đề tài, họ tên, mã sinh viên và chỗ ký.
 
-Sau khi chấm xong, mở **Điểm số** → chọn lớp → **Cấu hình điểm** (hoặc *Cấu hình điểm giữa kỳ*) và tick các cột dự án muốn tính. Chi tiết xem mục 7.
+1. Ô **Giảng viên hướng dẫn**: để trống thì dùng tên giảng viên của lớp.
+2. Kiểm tra cảnh báo: sinh viên **chưa có nhóm** sẽ **không có trong danh sách**. Xếp nhóm cho các em trước khi gửi.
+3. Chọn:
+   - **Xuất Excel**: tải file về máy.
+   - **Gửi khảo thí**: gửi bản hiện tại cho Phòng khảo thí (có hỏi xác nhận).
+
+Sau khi gửi, hộp thoại hiện nhãn *"Đã gửi khảo thí lần n lúc ... bởi ..."*. Nếu sửa đề tài sau đó, bấm **Gửi lại khảo thí**. Phòng khảo thí nhận đúng bản tại thời điểm gửi.
+
+### 6.8. Đưa điểm dự án vào bảng điểm
+
+Sau khi chấm, mở **Điểm số** → chọn lớp → bấm ⚙ trên cột **Điểm TB các bài tập** hoặc **Điểm giữa kỳ**, tick các cột dự án muốn tính. Xem mục 7.
 
 :::caution
-Sinh viên **chưa được xếp vào nhóm nào** sẽ bị tính **0 điểm** ở mọi cột dự án. Hệ thống có cảnh báo số lượng sinh viên chưa xếp nhóm khi cấu hình — hãy xếp nhóm hết trước khi tính điểm.
+Sinh viên **chưa được xếp vào nhóm nào** bị tính **0 điểm** ở mọi cột dự án. Hệ thống cảnh báo số sinh viên chưa xếp nhóm khi cấu hình.
 :::
-
-</Draft>
 
 ---
 
-<Draft>
-
 ## 7. Điểm số
 
-**Đường đi:** Menu **Điểm số** ở thanh bên trái.
+**Đường đi:** menu **Điểm số**, hoặc mục **Điểm** trong một lớp học phần.
 
-### 7.1. Chọn lớp để xem điểm
+### 7.1. Chọn lớp
 
-Lần lượt chọn: **Học phần** → **Năm học** → **Học kỳ** → **Đợt học** → **Khóa** → **Lớp**. Chỉ khi chọn đủ mới hiện bảng điểm. Có ô tìm kiếm sinh viên theo tên hoặc email.
+Chọn **Học phần** và **Lớp** (bắt buộc). Có thể lọc thêm theo **Năm học**, **Học kỳ**, **Khóa** và tìm theo **Họ tên / Email**.
+
+Phía trên bảng là lịch sử đẩy điểm: **Thời gian**, **Người đẩy**, **Người sửa gần nhất**, **Thời gian sửa**. Các nút:
+
+| Nút | Tác dụng |
+|---|---|
+| **Tải lại** | Tải lại dữ liệu mới nhất của bảng điểm |
+| **Tải xuống** | Xuất bảng ra Excel |
+| **Đẩy điểm lên IU** | Gửi điểm sang hệ thống quản lý đào tạo (xem 7.5) |
+| **Cột điểm** | Chọn hiện/ẩn cột **Điểm chuyên cần** và cột **Blended** |
+| **Chỉnh sửa** | Bật chế độ sửa tay điểm trong bảng |
+
+![Màn hình Điểm số của một lớp](/img/GV_img/v2_diemso.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Màn hình Điểm số của một lớp (thông tin sinh viên đã được làm mờ).</em>
+</p>
 
 ### 7.2. Các cột trong bảng điểm
 
+Dưới tên mỗi cột là **trọng số** lấy theo công thức điểm của học phần trên IU (ví dụ 5%, 20%).
+
 | Cột | Nguồn |
 |---|---|
-| **Mã sinh viên, Họ đệm, Tên, Lớp** | Thông tin sinh viên |
-| **Điểm chuyên cần** | Giảng viên nhập tay |
+| **Mã sinh viên, Họ đệm, Tên** | Thông tin sinh viên |
+| **Điểm chuyên cần** | Trung bình TGLH và TGHĐHT (xem 7.3) |
 | **Điểm tự học** | Hệ thống tự tính từ tiến độ xem slide và deadline |
-| **Điểm TB các bài tập** | Trung bình các cột đã tick trong *Cấu hình điểm* |
-| **Điểm giữa kỳ** | Tính theo *Cấu hình điểm giữa kỳ* |
-| **Điểm cuối kỳ** | Lấy từ *Cấu hình điểm cuối kỳ* |
-| **Điểm tổng kết** | Tổng hợp cuối cùng |
+| **Điểm TB các bài tập** | Trung bình các cột đã chọn trong cấu hình |
+| **Điểm giữa kỳ** | Tính theo cấu hình điểm giữa kỳ |
+| **Blended** *(nếu bật)* | **Đạt** khi sinh viên hoàn thành 100% bài giảng Blended, ngược lại **Không đạt** |
 
-Bảng cho phép sửa tay trực tiếp và bấm **Tải xuống** để xuất file Excel.
+**Công thức điểm tự học**: tính theo tiến độ xem slide so với deadline, có hệ số giảm điểm khi hoàn thành muộn.
 
-![Màn hình Điểm số của một lớp học phần](/img/GV_img/GV_bangdiem_daydu.png)
+![Công thức tính điểm tự học](/img/GV_img/image.png)
 
-<p style={{ textAlign: 'center' }}>
-  <em>Màn hình Điểm số của một lớp học phần.</em>
-</p>
+### 7.3. Cấu hình từng cột điểm
 
-### 7.3. Bốn ô cấu hình điểm
-
-Mỗi cột điểm có một **icon ⚙ ngay trên tiêu đề cột**. Bấm vào đó để mở cấu hình của cột tương ứng:
+Mỗi cột có **icon ⚙** cạnh tên cột. Bấm vào để mở cấu hình cột đó.
 
 | Icon ⚙ ở cột | Dùng để |
 |---|---|
-| **Điểm tự học** | Chọn bài giảng AI nào được tính vào điểm tự học |
-| **Điểm TB các bài tập** | Chọn các cột tạo nên *Điểm TB các bài tập* |
-| **Điểm giữa kỳ** | Chọn cột và trọng số cho *Điểm giữa kỳ* |
-| **Điểm cuối kỳ** | Chọn 1 cột làm *Điểm cuối kỳ* |
+| **Điểm chuyên cần** | Chọn trợ giảng tính Điểm trợ giảng, thêm cột điểm thủ công |
+| **Điểm tự học** | Chọn bài giảng AI nào được tính vào điểm tự học (ít nhất 1 bài) |
+| **Điểm TB các bài tập** | Chọn các cột tạo nên điểm trung bình |
+| **Điểm giữa kỳ** | Chọn cột và trọng số cho điểm giữa kỳ |
 
-Ngoài ra, nút **Cột điểm** ở thanh trên là chức năng khác: chọn hiển thị hay ẩn bớt cột trong bảng, không phải cấu hình cách tính điểm.
+Giảng viên giám sát mở các hộp thoại này ở **chế độ chỉ xem**.
 
-:::note
-Giảng viên chỉ được phân quyền xem sẽ thấy các nút này ở **chế độ chỉ xem** — nội dung hiện ra nhưng không sửa được.
-:::
+#### A. Điểm chuyên cần
 
-**A. Cấu hình bài giảng tính điểm tự học**
+**Điểm chuyên cần = (TGLH + TGHĐHT) / 2**, trọng số 50/50 cố định.
 
-Học phần có nhiều bài giảng AI, nhưng không phải bài nào cũng nên tính điểm chuyên cần. Trong hộp thoại này, tick những bài giảng muốn đưa vào công thức; bảng bên dưới hiện ngay kết quả **Điểm tự học (Tự động)** của từng sinh viên để đối chiếu trước khi lưu. Phải chọn **ít nhất 1 bài giảng**.
+| Thành phần | Cách tính |
+|---|---|
+| **TGLH** (tham gia lớp học) | Điểm danh lấy từ IU: (tổng tiết − số tiết vắng) / tổng tiết × 10 |
+| **TGHĐHT** (tham gia hoạt động học tập) | Gộp **Điểm trợ giảng** và các **cột điểm thủ công** |
 
-**B. Cấu hình điểm (Điểm TB các bài tập)**
+**Điểm trợ giảng** = số trợ giảng sinh viên đã tham gia / số trợ giảng sinh viên được gọi × 10:
 
-Hộp thoại **Cấu hình cột điểm** liệt kê tất cả nguồn điểm có thể dùng:
+- **Tham gia**: được gọi trả lời (Bài tập AI hoặc Bài giảng AI, xem mục 5) và trả lời ít nhất 1 lần, đúng hay sai đều tính.
+- **Không tham gia**: được gọi nhưng không trả lời lần nào.
+- **Không được gọi**: không tính vào cả tử và mẫu. Sinh viên không được gọi ở trợ giảng nào thì Điểm trợ giảng = 10.
 
-- Các bài tập AI của từng trợ giảng
-- Các bài tập thủ công
-- Các cột **Nhóm dự án** đã gán loại điểm là *Điểm bài tập*
-- Các **cột nhập tay** do giảng viên tự thêm (bấm **Thêm cột thủ công**, đặt tên cột rồi nhập điểm trực tiếp)
+**TGHĐHT** = (Điểm trợ giảng × A + tổng các ô thủ công có điểm) / (A + m), trong đó A là số trợ giảng được tick, m là số ô thủ công sinh viên có điểm (ô trống không tính). Không tick trợ giảng và không có ô thủ công nào thì Điểm chuyên cần = 100% TGLH.
 
-Tick những cột muốn tính trung bình. Cột đã tick hiện dấu **✓ TB**.
+Trong hộp thoại **Cấu hình tính điểm chuyên cần**:
 
-:::caution Giới hạn
-Tối đa **15 cột** được tính trung bình. Vượt quá, hệ thống báo *Đã đạt giới hạn 15 cột tính trung bình*. Phải tick **ít nhất 1 cột** mới lưu được.
-:::
+1. Tick ô **Tính CC** dưới tên các trợ giảng muốn tính.
+2. Bấm **Thêm cột điểm thủ công** nếu cần (ví dụ điểm phát biểu), nhập điểm 0–10 cho từng sinh viên.
+3. Các cột Điểm trợ giảng, TGHĐHT, TGLH và Điểm CC hiện ngay để đối chiếu. Bấm **Lưu**.
+
+![Hộp thoại Cấu hình tính điểm chuyên cần](/img/GV_img/v2_cauhinh_chuyencan.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Hộp thoại Cấu hình tính điểm chuyên cần (thông tin sinh viên đã được làm mờ).</em>
+</p>
+
+#### B. Điểm TB các bài tập
+
+Hộp thoại **Cấu hình cột điểm** liệt kê các nguồn điểm: bài tập AI của từng trợ giảng, bài tập thủ công, cột **Dự án nhóm** đã gán loại *Điểm bài tập*, và **cột nhập tay** (bấm **Thêm cột thủ công**). Tick những cột muốn tính trung bình (dấu **✓ TB**).
+
+Tối đa **15 cột**, ít nhất **1 cột**.
 
 ![Hộp thoại Cấu hình cột điểm](/img/GV_img/GV_cauhinh_cotdiem.png)
 
@@ -1246,87 +1058,76 @@ Tối đa **15 cột** được tính trung bình. Vượt quá, hệ thống b�
   <em>Hộp thoại Cấu hình cột điểm.</em>
 </p>
 
-**C. Cấu hình điểm giữa kỳ**
+#### C. Điểm giữa kỳ
 
-Đây vẫn là hộp thoại **Cấu hình cột điểm** ở ảnh trên, chỉ khác là mỗi cột có thêm ô nhập **trọng số %** — vì điểm giữa kỳ cho phép đặt trọng số riêng cho từng cột thay vì lấy trung bình đều.
+Cùng hộp thoại như trên, nhưng mỗi cột có thêm ô **trọng số %**.
 
-1. Tick các cột nguồn và nhập **trọng số %** cho mỗi cột.
-2. Bấm **Tính & Lưu điểm giữa kỳ**.
-3. Hệ thống tính một lần và **ghi đè** vào cột *Điểm giữa kỳ*, kể cả điểm đã sửa tay trước đó.
+1. Tick các cột nguồn và nhập trọng số.
+2. Bấm **Tính & Lưu điểm giữa kỳ**. Hệ thống **ghi đè** cột *Điểm giữa kỳ*, kể cả điểm đã sửa tay.
 
 :::caution
-Nếu tổng trọng số **chưa đủ 100%**, hệ thống vẫn lưu nhưng sẽ báo lỗi khi đẩy điểm lên IU.
-Điểm giữa kỳ **không lấy nguồn từ bài tập AI** — chỉ dùng cột thủ công và cột dự án đã gán loại *Điểm giữa kỳ*.
+- Tổng trọng số chưa đủ 100% vẫn lưu được nhưng sẽ lỗi khi đẩy điểm lên IU.
+- Điểm giữa kỳ **không lấy nguồn từ bài tập AI**, chỉ dùng cột thủ công và cột dự án loại *Điểm giữa kỳ*.
 :::
-
-**D. Cấu hình điểm cuối kỳ**
-
-Chỉ chọn **đúng 1 cột** làm nguồn (trọng số ngầm định 100%). Bấm **Chọn & Lưu điểm cuối kỳ**, hệ thống chép điểm cột đó sang cột *Điểm cuối kỳ*. Sau đó vẫn sửa tay được bình thường. Chọn cột khác sẽ tự bỏ chọn cột đang chọn.
 
 ### 7.4. Hai cảnh báo hay gặp với cột dự án
 
 | Cảnh báo | Nghĩa và cách xử lý |
 |---|---|
-| **Sinh viên chưa được xếp vào nhóm dự án nào** | Những sinh viên này bị tính **0 điểm** ở mọi cột dự án đang tick. Vào thẻ *Nhóm dự án* của lớp xếp nhóm cho các em. |
-| **Đầu điểm số … vẫn đang được tính vào điểm** | Đầu điểm đã bị đổi sang loại khác hoặc bị xoá ở module Nhóm dự án. Vào tab *Nhóm dự án* gán lại loại điểm, hoặc bỏ tick cột đó. |
+| **Sinh viên chưa được xếp vào nhóm dự án nào** | Những sinh viên này bị 0 điểm ở mọi cột dự án đang tick. Vào *Dự án nhóm* xếp nhóm. |
+| **Đầu điểm số ... vẫn đang được tính vào điểm** | Đầu điểm đã đổi loại hoặc bị xóa bên Dự án nhóm. Gán lại loại điểm, hoặc bỏ tick cột đó. |
 
 ### 7.5. Đẩy điểm lên IU
 
-Khi điểm đã chốt, bấm **Đẩy điểm lên IU** để đồng bộ sang hệ thống quản lý đào tạo. Sau khi đẩy, phía trên bảng hiện lịch sử: **Thời gian** đẩy, **Người đẩy**, **Người sửa gần nhất** và **Thời gian sửa**.
+Khi điểm đã chốt, bấm **Đẩy điểm lên IU**. Hệ thống kiểm tra trạng thái IU trước khi đẩy; nếu trọng số điểm giữa kỳ chưa đủ 100% hoặc thiếu dữ liệu, việc đẩy thất bại kèm lý do. Sau khi đẩy, lịch sử phía trên bảng được cập nhật.
 
 :::caution
-Hệ thống kiểm tra trạng thái IU trước khi đẩy. Nếu tổng trọng số điểm giữa kỳ chưa đủ 100% hoặc thiếu dữ liệu, việc đẩy sẽ thất bại kèm thông báo lý do.
+Đẩy điểm là thao tác chính thức sang hệ thống đào tạo. Hoàn tất các cấu hình ở mục 7.3 và kiểm tra lại bảng điểm trước khi bấm.
 :::
-
-Thực hiện lần lượt các cấu hình điểm ở trên trước khi đẩy điểm lên IU.
-
-</Draft>
 
 ---
 
-<Draft>
-
 ## 8. Phản hồi
 
-Có **hai loại phản hồi khác nhau**, đừng nhầm lẫn:
+Menu **Phản hồi** có **4 mục con**:
 
-- **Phản hồi trợ giảng** — sinh viên báo lỗi nội dung (bài giảng sai, đề sai, file hỏng…).
-- **Phản hồi Chat AI** — sinh viên đánh giá hoặc báo lỗi **một câu trả lời cụ thể** của AI trong khung chat.
+| Mục con | Dùng để |
+|---|---|
+| **Phản hồi Chat AI** | Xem sinh viên chấm sao / báo lỗi câu trả lời của AI |
+| **Phản hồi trợ giảng** | Xử lý báo lỗi nội dung và đơn xin nghỉ của sinh viên |
+| **Thông báo cho sinh viên** | Gửi thông báo cho lớp hoặc một số sinh viên |
+| **Báo lỗi câu hỏi** | Xử lý câu hỏi bị sinh viên báo sai |
 
-Cả hai nằm trong menu **Phản hồi** ở thanh bên trái (mục có 2 mục con). Trong một học phần cũng có mục Phản hồi được lọc sẵn theo học phần đó.
+![Menu Phản hồi của giảng viên](/img/GV_img/v2_menu_phanhoi.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Menu Phản hồi với 4 mục con.</em>
+</p>
 
 ### 8.1. Phản hồi trợ giảng
 
-**Sinh viên gửi gì** — chọn **Lớp học phần → Trợ giảng → Loại vấn đề**, mô tả vấn đề và có thể đính kèm ảnh. Loại vấn đề gồm:
-
-:::note
-Màn hình này ở phía sinh viên có tiêu đề hiển thị là **"Phản hồi của sinh viên"** — cùng một chức năng với mục menu **Phản hồi trợ giảng** đang nói ở đây.
-:::
+**Sinh viên gửi gì**: chọn **Lớp học phần → Trợ giảng → Vấn đề**, mô tả và có thể đính kèm tối đa 5 ảnh (tổng 5 MB). Các loại vấn đề:
 
 | Loại | Dùng khi |
 |---|---|
 | **Bài giảng AI** | Nội dung slide sai, thiếu, khó hiểu |
 | **Bài đọc AI** | Bài đọc sai hoặc không mở được |
 | **Bài tập AI** | Câu hỏi sai, đáp án sai, chấm sai |
+| **Tài liệu HT** | Tài liệu học tập có vấn đề |
 | **Bài tập** | Bài tập thủ công có vấn đề |
+| **Xin nghỉ** | Sinh viên xin nghỉ buổi học |
 | **Khác** | Các trường hợp còn lại |
 
-**Giảng viên xử lý** — bảng danh sách gồm: *Sinh viên · Học phần · Lớp · Trợ giảng · Vấn đề · Trạng thái · Thao tác*, lọc được theo học phần, lớp, trợ giảng, loại vấn đề và trạng thái.
-
-Mỗi dòng có 4 thao tác:
+**Giảng viên xử lý**: bảng gồm *Sinh viên · Học phần · Lớp · Trợ giảng · Vấn đề · Trạng thái · Thao tác*, lọc theo học phần, trạng thái, lớp, trợ giảng, loại vấn đề. Nút **Tải Excel** để xuất danh sách.
 
 | Thao tác | Tác dụng |
 |---|---|
-| **Đến học phần** | Nhảy thẳng vào trợ giảng bị báo lỗi để kiểm tra và sửa |
-| **Xem chi tiết** | Xem đầy đủ nội dung và ảnh sinh viên gửi |
-| **Xử lý phản hồi** | Nhập **Phản hồi cho sinh viên**, đính kèm ảnh (không bắt buộc) rồi lưu, trạng thái chuyển **Đã xử lý** |
-| **Hủy phản hồi** | Nhập **lý do hủy**, trạng thái chuyển **Bị hủy** |
+| **Đến học phần** | Nhảy thẳng vào trợ giảng bị báo lỗi |
+| **Xem chi tiết** | Xem đầy đủ nội dung và ảnh |
+| **Xử lý phản hồi** | Nhập phản hồi cho sinh viên, đính kèm ảnh (không bắt buộc), trạng thái chuyển **Đã xử lý** |
+| **Hủy phản hồi** | Nhập lý do hủy, trạng thái chuyển **Bị hủy** |
 
 Ba trạng thái: **Đang chờ xử lý** (vàng) · **Đã xử lý** (xanh) · **Bị hủy** (đỏ).
-
-:::tip
-Nút **Đến học phần** là đường tắt tiết kiệm nhất: từ phản hồi nhảy thẳng vào đúng trợ giảng cần sửa, không phải tự tìm lại.
-:::
 
 ![Danh sách Phản hồi trợ giảng](/img/GV_img/GV_phanhoi_danhsach.png)
 
@@ -1336,7 +1137,7 @@ Nút **Đến học phần** là đường tắt tiết kiệm nhất: từ ph�
 
 ### 8.2. Phản hồi Chat AI
 
-**Sinh viên đánh giá thế nào** — dưới mỗi câu trả lời của AI, sinh viên có thể **chấm sao**, hoặc **báo lỗi** bằng cách chọn **tối đa 3 lý do** trong 6 nhóm:
+**Sinh viên đánh giá thế nào**: dưới mỗi câu trả lời của AI, sinh viên **chấm sao** hoặc **báo lỗi** bằng tối đa 3 lý do:
 
 | Nhóm | Các lý do |
 |---|---|
@@ -1345,31 +1146,14 @@ Nút **Đến học phần** là đường tắt tiết kiệm nhất: từ ph�
 | **Cách dạy** | AI làm hộ quá nhiều · AI không giúp em tiến bộ |
 | **Phạm vi kiến thức** | AI dùng kiến thức quá khó · AI ngoài chương trình học |
 | **An toàn** | Nội dung không phù hợp |
-| **Khác** | Khác — bắt buộc mô tả thêm ít nhất 10 ký tự |
+| **Khác** | Bắt buộc mô tả thêm ít nhất 10 ký tự |
 
-**Giảng viên xem và xử lý** — bảng gồm: *Thời gian · Người gửi · Học phần · Lớp · Trợ giảng · Loại chat · Lý do · Trạng thái*. Lọc được theo học phần, lớp, trợ giảng, **loại chat**, tên hoặc email người gửi, và **lý do phản hồi** (chọn nhiều).
+**Giảng viên xem và xử lý**: bảng *Người gửi · Học phần · Lớp · Trợ giảng · Loại chat · Slide · Lý do · Trạng thái*, lọc theo học phần, lớp, trợ giảng, loại chat (*Theo trang* / *Theo bài học*), trạng thái, người gửi và lý do. Bấm vào một dòng để xem lại **toàn bộ đoạn hội thoại**.
 
-Cột **Loại chat** có 2 giá trị:
-
-| Giá trị | Nghĩa |
-|---|---|
-| **Theo trang** | Sinh viên hỏi trong khung chat của một slide cụ thể |
-| **Theo bài học** | Sinh viên hỏi về toàn bộ bài học |
-
-Bấm vào một dòng để xem lại **toàn bộ đoạn hội thoại** dẫn đến câu trả lời bị báo lỗi.
-
-**Xử lý một phản hồi** — bấm **Xử lý phản hồi**, điền:
-
-| Trường | Bắt buộc | Ghi chú |
-|---|---|---|
-| **Đánh giá câu trả lời AI** (sao) | Bắt buộc | Đánh giá chất lượng câu trả lời gốc của AI |
-| **Chú thích** | Không | Ghi chú cho người gửi, hiện khi di chuột vào nhãn *Đã xử lý* |
-| **Phản hồi đúng** | Không | Viết lại câu trả lời đúng thay cho bản AI |
-
-Nếu điền **Phản hồi đúng**, sinh viên sẽ thấy câu trả lời do giảng viên viết thay cho bản AI, và vẫn có thể bật xem lại bản gốc để đối chiếu.
+Bấm **Xử lý phản hồi**, điền **Đánh giá câu trả lời AI** (sao, bắt buộc), **Chú thích** và **Phản hồi đúng** (không bắt buộc). Nếu có Phản hồi đúng, sinh viên sẽ thấy câu trả lời giảng viên viết thay cho bản AI.
 
 :::tip
-Đây là kênh hữu ích để phát hiện trợ giảng nào đang trả lời sai nhiều. Lọc theo trợ giảng kèm lý do *AI trả lời sai kiến thức* để biết cần bổ sung học liệu cho trợ giảng nào.
+Lọc theo trợ giảng kèm lý do *AI trả lời sai kiến thức* để biết trợ giảng nào cần bổ sung học liệu.
 :::
 
 ![Phản hồi Chat AI và hội thoại của một phản hồi](/img/GV_img/GV_phanhoi_chatai.png)
@@ -1378,4 +1162,35 @@ Nếu điền **Phản hồi đúng**, sinh viên sẽ thấy câu trả lời d
   <em>Phản hồi Chat AI và hội thoại của một phản hồi.</em>
 </p>
 
-</Draft>
+### 8.3. Thông báo cho sinh viên
+
+Gửi thông báo cho cả lớp hoặc một số sinh viên. Sinh viên trả lời riêng với giảng viên ngay dưới thông báo.
+
+**Gửi thông báo:**
+
+1. Bấm **Gửi thông báo** ở góc trên bên phải.
+2. **Lớp học phần**: chọn một hoặc nhiều lớp (chỉ hiện các lớp bạn đang dạy). Mặc định gửi cả lớp; bấm vào tên lớp để bỏ chọn từng sinh viên.
+3. Nhập **Tiêu đề** và **Nội dung**.
+4. Bấm **Gửi thông báo**.
+
+![Hộp thoại Gửi thông báo cho sinh viên](/img/GV_img/v2_gui_thongbao.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Hộp thoại Gửi thông báo cho sinh viên.</em>
+</p>
+
+**Theo dõi**: danh sách thông báo có các cột *Thông báo · Lớp · Gửi lúc · Đã đọc (x/y) · Trả lời · Thao tác*. Lọc theo **Tất cả thông báo**, **Có trả lời mới**, **Có sinh viên chưa đọc**. Bấm biểu tượng mắt để xem chi tiết và trả lời sinh viên.
+
+### 8.4. Báo lỗi câu hỏi
+
+Câu hỏi bị sinh viên báo lỗi khi làm **Bài tập AI**, khi trả lời câu hỏi trên slide **Bài giảng AI**, hoặc trong **Tài liệu HT**. Mỗi nguồn là một thẻ riêng. Số câu chưa xử lý hiện ở nhãn đỏ cạnh tên menu.
+
+Bảng gồm *Học phần · Trợ giảng · Đề · Câu hỏi · Lượt báo · Trạng thái · Thao tác*, lọc theo học phần, trợ giảng, trạng thái. Nút **Tải Excel** để xuất.
+
+Trên từng dòng: xem chi tiết lý do sinh viên báo, mở câu hỏi để sửa, và đánh dấu đã xử lý. Trạng thái **Chưa xử lý (n)** có nhãn **Mới** khi có lượt báo mới.
+
+![Báo lỗi câu hỏi](/img/GV_img/v2_baoloi_cauhoi.png)
+
+<p style={{ textAlign: 'center' }}>
+  <em>Báo lỗi câu hỏi, thẻ Bài tập AI (nội dung đã được làm mờ).</em>
+</p>

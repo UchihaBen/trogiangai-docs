@@ -1,338 +1,315 @@
 ---
 sidebar_position: 2
 ---
+
 # Chức năng của Quản trị viên
 
 :::info
 
-Tài khoản Admin là tài khoản có quyền quản lý toàn bộ hệ thống Trợ giảng AI. Admin có thể thực hiện các thao tác quản lý từ phân tích dữ liệu đến quản lý các thông tin về khoa, chuyên ngành, chương trình đào tạo, học phần, Trợ giảng, Học liệu, lớp học và người dùng. Dưới đây là các chức năng chính của tài khoản Admin:
+Quản trị viên quản lý toàn bộ hệ thống: danh mục đào tạo (khoa, chuyên ngành, CTĐT, học phần), lớp học phần, người dùng, cấu hình AI, phản hồi của sinh viên và cảnh báo bảo mật. Quản trị viên cũng có toàn quyền với nội dung của mọi học phần, gồm trợ giảng, bài giảng, bài tập và tài liệu.
 
 :::
 
-## Phân tích
+## 1. Menu của Quản trị viên
 
-### 1.1. Thống kê theo Khoa
-Admin có thể xem báo cáo tổng hợp dữ liệu theo từng khoa, bao gồm tổng số sinh viên, số lượng sinh viên hoạt động, và mức độ tương tác chung. Các biểu đồ thể hiện sự phân bổ sinh viên theo khoa, giúp quản trị viên đánh giá hiệu quả sử dụng hệ thống theo từng đơn vị.
+| Mục menu | Dùng để |
+|---|---|
+| **Khoa** | Danh sách khoa, trưởng khoa |
+| **Chuyên ngành** | Danh sách chuyên ngành theo khoa |
+| **Chương trình đào tạo** | Danh sách CTĐT, gán chuyên ngành và giám đốc CTĐT |
+| **Học phần** | Danh sách học phần; vào từng học phần để quản lý trợ giảng, học liệu |
+| **Điểm số** | Bảng điểm của mọi lớp học phần |
+| **Lớp học phần** | Danh sách lớp, thành viên, điểm, dự án nhóm |
+| **Người dùng** | Tạo, sửa, phân quyền tài khoản; nhập từ Excel |
+| **Phản hồi** | 5 mục con: Phản hồi Chat AI, Phản hồi trợ giảng, Thông báo cho sinh viên, Báo lỗi câu hỏi, Cảnh báo bảo mật |
+| **Phân tích** | Biểu đồ tổng hợp theo Khoa, Ngành, CTĐT, Lớp và Báo cáo |
+| **Nhập dữ liệu** | Đồng bộ danh mục từ hệ thống quản lý đào tạo IU |
+| **Cấu hình AI** | Bật/tắt chatbot, chọn model AI, xem báo cáo token, giá model, giới hạn token |
 
-![Thống kê theo Khoa](/img/Admin_img/Ad_ptichkhoa.png)
+:::tip
+Nếu tài khoản có cả vai trò Giảng viên, dùng **Chuyển vai trò** ở menu tài khoản (góc dưới bên trái) để chuyển qua lại. Xem trang [Tổng quan](./overrall#chuyển-vai-trò).
+:::
+
+## 2. Danh mục đào tạo
+
+Bốn màn hình **Khoa**, **Chuyên ngành**, **Chương trình đào tạo**, **Học phần** dùng chung một cách thao tác:
+
+- **Ô tìm kiếm** ở thanh trên để tìm theo tên.
+- Nút **Tạo mới** (màu xanh lá, góc trên bên phải) để thêm mới.
+- Nút **⋮** trên từng thẻ để **chỉnh sửa** hoặc **xóa**.
+
+| Màn hình | Thông tin chính khi tạo / sửa | Bộ lọc |
+|---|---|---|
+| **Khoa** | Tên khoa, trưởng khoa, mô tả | — |
+| **Chuyên ngành** | Tên chuyên ngành, thuộc khoa, mô tả | Theo khoa |
+| **Chương trình đào tạo** | Tên CTĐT, chuyên ngành, giám đốc CTĐT, mô tả | — |
+| **Học phần** | Mã học phần, tên, CTĐT, học kỳ, mô tả, người được sửa (trưởng nhóm học phần) | Học kỳ, CTĐT |
+
+![Danh sách Khoa](/img/Admin_img/v2_khoa.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện Thống kê theo Khoa.</em>
+  <em>Danh sách Khoa.</em>
 </p>
 
-### 1.2. Thống kê theo Ngành
-Giao diện này cung cấp thông tin chi tiết về số lượng sinh viên và hoạt động của họ theo từng ngành học. Các số liệu và biểu đồ cho thấy mức độ tương tác với các trợ giảng chuyên biệt, hỗ trợ phân tích xu hướng học tập theo ngành.
-
-![Thống kê theo Ngành](/img/Admin_img/Ad_ptichnganh.png)
+![Danh sách Chương trình đào tạo](/img/Admin_img/v2_ctdt.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện Thống kê theo Ngành.</em>
+  <em>Danh sách Chương trình đào tạo, mỗi CTĐT có nhãn chuyên ngành.</em>
 </p>
 
-### 1.3. Thống kê theo CTĐT
-Admin có thể theo dõi báo cáo chi tiết về tiến độ học tập và tương tác của sinh viên theo từng chương trình đào tạo (CTĐT). Giao diện hiển thị số lượng sinh viên tham gia CTĐT, mức độ sử dụng trợ giảng, và các môn học liên quan, hỗ trợ đánh giá hiệu quả đào tạo theo chương trình.
-
-![Thống kê theo CTĐT](/img/Admin_img/Ad_ptichCTDT.png)
+![Danh sách Học phần](/img/Admin_img/v2_hocphan.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện Thống kê theo CTĐT.</em>
+  <em>Danh sách Học phần. Mỗi thẻ ghi mã học phần, học kỳ, số trợ giảng và số học liệu AI.</em>
 </p>
 
-### 1.4. Thống kê theo Lớp
-Admin có thể theo dõi báo cáo chi tiết về tiến độ học tập và tương tác của từng lớp. Giao diện hiển thị số lượng sinh viên trong lớp, danh sách sinh viên, và mức độ tham gia, giúp đánh giá hiệu quả học tập theo từng lớp cụ thể.
+:::note
+**Trưởng nhóm học phần** là giảng viên được thêm vào danh sách người được sửa của học phần. Chỉ trưởng nhóm học phần và quản trị viên mới tạo, sửa, xóa được trợ giảng của học phần đó.
+:::
 
-![Thống kê theo Lớp](/img/Admin_img/Ad_ptichlop.png)
+## 3. Bên trong một Học phần
+
+Bấm vào một học phần để mở. Thanh menu bên trái đổi thành:
+
+| Mục | Nội dung |
+|---|---|
+| **Trợ giảng** | Danh sách trợ giảng, nhóm theo chương |
+| **Giám sát** | Bảng chi tiết tiến độ, điểm, trạng thái làm bài của từng sinh viên |
+| **Học liệu** | Hai mục con: **Học liệu gốc** (file tải lên) và **Học liệu AI** (nội dung AI trích xuất từ học liệu gốc) |
+| **Phân tích** | Biểu đồ tổng quan học phần |
+
+Trên thanh trên cùng có bộ lọc **năm học / kỳ / đợt**, nút **Quản lý chương** và nút **Tạo mới** (tạo trợ giảng).
+
+![Học phần với trợ giảng nhóm theo chương](/img/GV_img/v2_hocphan_chuong.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện Thống kê theo Lớp.</em>
+  <em>Học phần với các trợ giảng được nhóm theo chương.</em>
 </p>
 
+Mỗi thẻ trợ giảng có:
 
-## 2. Quản lý Khoa
+- Các nút nội dung: **Bài giảng AI**, **Blended Learning**, **Bài tập AI**, **Bài tập**, **Tài liệu HT**. Nút chỉ hiện khi trợ giảng đã có nội dung đó.
+- **Công tắc bật/tắt** ở góc phải: bật thì sinh viên mới thấy trợ giảng.
+- Nút **…**: **Chỉnh sửa** hoặc **Xóa** trợ giảng.
 
-- Xem danh sách: Admin có thể xem các khoa có trong hệ thống.
+Cách tạo trợ giảng và soạn từng loại nội dung được hướng dẫn chi tiết ở trang **[Giảng viên, mục 2](./teacher#2-trưởng-nhóm-học-phần-xây-dựng-nội-dung)**. Quản trị viên thao tác giống hệt trưởng nhóm học phần.
 
-![Danh sách Khoa](/img/Admin_img/Ad_dskhoa.png)
+:::caution Công tắc bật/tắt áp dụng cho cả học phần
+Bật một trợ giảng thì sinh viên của **tất cả các lớp** thuộc học phần đều thấy trợ giảng đó. Trợ giảng mới tạo luôn ở trạng thái **tắt**. Chỉ bật khi nội dung đã được kiểm tra xong.
+:::
+
+## 4. Điểm số
+
+Xem được bảng điểm của mọi lớp học phần. Cách dùng giống màn hình **Điểm số** của giảng viên, xem [Giảng viên, mục 7](./teacher#7-điểm-số).
+
+![Màn hình Điểm số](/img/Admin_img/v2_diemso.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện quản trị danh sách Khoa.</em>
+  <em>Màn hình Điểm số (thông tin sinh viên đã được làm mờ).</em>
 </p>
 
-- Tạo mới khoa: Quản trị viên có thể tạo các khoa mới trong hệ thống.
-- Chỉnh sửa thông tin khoa: Thay đổi thông tin bao gồm tên khoa, mô tả, trưởng khoa.
-- Phân công trưởng khoa: Gán trưởng khoa phụ trách cho từng khoa.
-- Tìm kiếm thông tin khoa: Tìm kiếm thông tin khoa thông qua thanh tìm kiếm.
+## 5. Lớp học phần
 
-<!-- ![Chỉnh sửa thông tin Khoa](/img/png/chinhsuathongtinkhoa.png) -->
+Danh sách tất cả lớp học phần, có ô tìm kiếm và bộ lọc. Hai nút ở góc trên bên phải:
 
-<!-- <p style={{ textAlign: 'center' }}>
-  <em>Giao diện tạo mới, chỉnh sửa thông tin Khoa.</em>
-</p> -->
+- **Nhập từ IU**: lấy danh sách lớp từ hệ thống quản lý đào tạo IU.
+- **Tạo mới**: tạo lớp thủ công.
 
-## 3. Quản lý Chuyên ngành
-
-- Xem danh sách: Admin có thể xem các chuyên ngành có trong hệ thống.
-
-![Danh sách Chuyên ngành](/img/Admin_img/Ad_chuyennganh.png)
+![Danh sách Lớp học phần](/img/Admin_img/v2_lophocphan.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện quản trị danh sách Chuyên ngành.</em>
+  <em>Danh sách Lớp học phần.</em>
 </p>
 
-- Tạo mới chuyên ngành: Quản trị viên có thể tạo các chuyên ngành mới trong hệ thống.
-- Chỉnh sửa thông tin chuyên ngành: Thay đổi thông tin bao gồm tên chuyên ngành, thuộc khoa, mô tả.
-- Tìm kiếm thông tin chuyên ngành: Tìm kiếm thông tin khoa thông qua thanh tìm kiếm hoặc bộ lọc theo khoa.
+Bấm vào một lớp để mở. Menu của lớp gồm 4 mục:
 
-<!-- ![Chỉnh sửa thông tin Chuyên ngành](/img/png/chinhsuathongtinchuyenn.png) -->
+| Mục | Nội dung |
+|---|---|
+| **Phân tích** | Biểu đồ của lớp: thẻ **Tổng quan** (sĩ số, danh sách điểm trung bình) và thẻ **Lớp** |
+| **Thành viên** | Danh sách sinh viên của lớp, tìm theo tên hoặc email |
+| **Điểm** | Bảng điểm của lớp |
+| **Dự án nhóm** | Chia nhóm, đề tài, chấm điểm dự án, gửi danh sách đề tài cho Phòng khảo thí |
 
-<!-- <p style={{ textAlign: 'center' }}>
-  <em>Giao diện chỉnh sửa thông tin Chuyên ngành.</em>
-</p> -->
-
-## 4. Quản lý CTĐT
-
-- Xem danh sách: Admin có thể xem các CTĐT có trong hệ thống.
-
-![Danh sách CTĐT](/img/Admin_img/Ad_ctdt.png)
+![Phân tích của một lớp học phần](/img/Admin_img/v2_lop_phantich.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện quản trị danh sách CTĐT.</em>
+  <em>Thẻ Phân tích của một lớp học phần (dữ liệu sinh viên đã được làm mờ).</em>
 </p>
 
-- Tạo mới: Quản trị viên có thể tạo các CTĐT mới trong hệ thống.
-- Chỉnh sửa thông tin: Thay đổi thông tin bao gồm: tên chương trình đào tạo, giám đốc chương trình đào tạo, chuyên ngành, mô tả.
-- Tìm kiếm thông tin: Tìm kiếm thông tin chương trình đào tạo theo tên.
+## 6. Người dùng
 
-<!-- ![Tạo mới CTĐT](/img/png/taomoi_ctdt.png) -->
+Bảng người dùng gồm các cột: **Email · Tên · Loại người dùng · Chương trình đào tạo · Ngày tạo · Hành động**.
 
-<!-- <p style={{ textAlign: 'center' }}>
-  <em>Giao diện tạo mới, chỉnh sửa thông tin CTĐT.</em>
-</p> -->
+- **Ô tìm kiếm** theo tên hoặc email. Ô **Tất cả người dùng** lọc theo vai trò.
+- **Tạo mới**: tạo một tài khoản (email + mật khẩu).
+- **Nhập excel**: tạo nhiều tài khoản cùng lúc từ file Excel.
+- Cột **Hành động**: sửa thông tin, phân quyền (biểu tượng khiên).
+- Nhãn **+1** cạnh loại người dùng nghĩa là tài khoản có thêm vai trò khác.
 
-## 5. Quản lý Học phần
-
-- Xem danh sách: Admin có thể xem các Học phần có trong hệ thống.
-
-![Danh sách Học phần](/img/Admin_img/Ad_dshocphan.png)
+![Danh sách Người dùng](/img/Admin_img/v2_nguoidung.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện quản trị danh sách Học phần.</em>
+  <em>Danh sách Người dùng (email và tên đã được làm mờ).</em>
 </p>
 
-- Tạo mới: Quản trị viên có thể tạo các Học phần mới trong hệ thống.
-- Chỉnh sửa thông tin: Thay đổi thông tin bao gồm: Mã học phần, tên, chương trình đào tạo, học kỳ, mô tả.
-- Tìm kiếm thông tin: Tìm kiếm thông tin chương trình đào tạo theo tên, bộ lọc theo Học kỳ hoặc theo Chương trình đào tạo.
+## 7. Phản hồi
 
-<!-- ![Tạo mới Học phần](/img/png/taomoi_hocphan.png) -->
+Menu **Phản hồi** có 5 mục con. Bốn mục đầu giống phía giảng viên, nhưng quản trị viên xem được dữ liệu **của toàn hệ thống**.
 
-<!-- <p style={{ textAlign: 'center' }}>
-  <em>Giao diện tạo mới, chỉnh sửa thông tin Học phần.</em>
-</p> -->
+| Mục con | Nội dung | Hướng dẫn chi tiết |
+|---|---|---|
+| **Phản hồi Chat AI** | Sinh viên chấm sao hoặc báo lỗi một câu trả lời của AI | [Giảng viên, 8.2](./teacher#82-phản-hồi-chat-ai) |
+| **Phản hồi trợ giảng** | Sinh viên báo lỗi nội dung hoặc xin nghỉ | [Giảng viên, 8.1](./teacher#81-phản-hồi-trợ-giảng) |
+| **Thông báo cho sinh viên** | Thông báo giảng viên gửi cho lớp | [Giảng viên, 8.3](./teacher#83-thông-báo-cho-sinh-viên) |
+| **Báo lỗi câu hỏi** | Câu hỏi bị sinh viên báo lỗi trong Bài tập AI, Bài giảng AI, Tài liệu HT | [Giảng viên, 8.4](./teacher#84-báo-lỗi-câu-hỏi) |
+| **Cảnh báo bảo mật** | Hành vi bất thường do hệ thống tự phát hiện | Mục 7.1 bên dưới |
 
-### 5.1. Trợ giảng
-- Xem danh sách: Admin có thể xem các Trợ giảng có trong hệ thống.Hỗ trợ tìm kiếm nhanh theo tên Trợ giảng.
-
-![Danh sách Trợ giảng](/img/Admin_img/Ad_trogiang.png)
+![Phản hồi Chat AI](/img/Admin_img/v2_phanhoi_chatai.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện quản trị danh sách Trợ giảng.</em>
+  <em>Phản hồi Chat AI của toàn hệ thống (tên người gửi đã được làm mờ).</em>
 </p>
 
-- Tạo mới: Quản trị viên có thể tạo Trợ giảng mới, đồng thời thiết lập học liệu, đề kiểm tra và bài giảng AI liên quan để hệ thống hỗ trợ giảng dạy tự động.
-  - Quản trị viên nhập tên trợ giảng, chọn Học liệu tương ứng cho trợ giảng.  
-  - Tạo đề kiểm tra (tùy chọn): Cho phép cấu hình cấu trúc đề và thang điểm gồm:
-    - Số lượng câu hỏi cho từng loại (Trắc nghiệm, Điền từ, Tự luận).
-    - Tổng điểm cho từng loại câu hỏi và tổng điểm toàn bài.
-    - Có thể nhập Đoạn lệnh (prompt) bổ sung để AI tạo đề theo yêu cầu cụ thể.
-  - Tạo bài giảng AI (tùy chọn): Cho phép hệ thống tự động tạo bài giảng dựa trên Học liệu đã chọn.
-    - Có thể bật thêm tùy chọn Tạo câu hỏi để gắn vào các trang slide.
-    - Hệ thống hỗ trợ tải lên các tệp định dạng .jpeg, .jpg, .png, .pptx (tối đa 10 MB).
-    - Có thể thêm Prompt bổ sung để tinh chỉnh nội dung bài giảng AI.
-
-
-![Tạo mới Trợ giảng](/img/Admin_img/Ad_taomoitrogiang.png)
+![Phản hồi trợ giảng](/img/Admin_img/v2_phanhoi_trogiang.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện tạo mới trợ giảng.</em>
+  <em>Phản hồi trợ giảng. Cột Vấn đề có thể là Bài tập AI, Bài tập, Xin nghỉ, Khác...</em>
 </p>
 
-- Chỉnh sửa thông tin: Thay đổi thông tin cơ bản bao gồm: Tên trợ giảng, Chọn mô hình gốc, quyền truy cập, mô tả; Học liệu nâng cao: Chọn Học liệu sẵn có, ngữ cảnh hệ thống, gợi ý câu hỏi.
-
-<!-- ![Tạo mới Trợ giảng](/img/png/taomoi_troly.png) -->
-
-<!-- <p style={{ textAlign: 'center' }}>
-  <em>Giao diện tạo mới Trợ giảng.</em>
-</p> -->
-
-- Chức năng **Bài giảng AI**
-
-    - **Tạo và quản lý Bài giảng AI**: Hệ thống hỗ trợ người dùng tạo mới, chỉnh sửa và xóa các bài giảng được hỗ trợ bởi trí tuệ nhân tạo (AI). Các thông tin cấu hình bao gồm tiêu đề, nội dung bài giảng, .
-
-    - **Tùy chỉnh nội dung**: Người dùng có thể để AI tự động tạo bài giảng phù hợp, bao gồm văn bản, câu hỏi tương tác và ví dụ minh họa thông qua hình ảnh hoặc nhập nội dung chi tiết.
-          ![Giao diện Tạo mới Bài giảng AI](/img/Admin_img/Ad_taomoibaigiang.png)
-          <p style={{ textAlign: 'center' }}>
-            <em>Giao diện Tạo mới Bài giảng AI.</em>
-          </p>
-    - Hệ thống hỗ trợ tải lên **Hình ảnh** hoặc **file PowerPoint** (định dạng `JPEG, JPG, PNG, PPTX` tối đa 10 MB).
-
-   ![Giao diện Upload file PowerPoint](/img/png/upload_pptx.png)
-
-    <p style={{ textAlign: 'center' }}>
-      <em>Giao diện Upload file PowerPoint.</em>
-    </p>
-
-- Chức năng **Bài đọc**:
-    - Hỗ trợ soạn nội dung bằng `Markdown` — giúp định dạng văn bản, chèn code, liên kết, bảng biểu,... *(Lưu ý chỉ có thể thêm Bài đọc sau khi tạo Trợ giảng).*
-
-    ![Giao diện thêm nội dung Bài đọc](/img/gif-new/suabaidoc.gif)
-
-    <p style={{ textAlign: 'center' }}>
-      <em>Giao diện Thêm nội dung Bài đọc.</em>
-    </p>
-
-- Chức năng **Kiểm tra**
-    - Tạo, chỉnh sửa, xóa Thông tin cấu hình Bài kiểm tra: Tiêu đề, thời gian làm bài (phút), mô tả, bố cục câu hỏi (trắc nghiệm, điền từ, tự luận), mô hình AI, hạn nộp bài kiểm tra, Prompt tùy chỉnh nâng cao.
-    - Tạo bộ đề tự động theo cấu hình Bài kiểm tra.
-    - Chỉnh sửa nội dung câu hỏi bộ đề kiểm tra:
-        - Trắc nghiệm: Nội dung câu hỏi, điểm số, nội dung đáp án, đáp án đúng.
-        - Điền từ: Nội dung câu hỏi, điểm số, đáp án đúng.
-        - Trắc nghiệm: Nội dung câu hỏi, điểm số, đáp án mẫu, tiêu chí chấm điểm.
-    - Xóa bộ đề kiểm tra
-
- ![Giao diện cấu hình bài kiểm tra](/img/Admin_img/Ad_baitap.png)
+![Báo lỗi câu hỏi](/img/Admin_img/v2_baoloi_cauhoi.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện Cấu hình đề kiểm tra.</em>
+  <em>Báo lỗi câu hỏi, chia 3 thẻ: Bài tập AI, Bài giảng AI, Tài liệu HT.</em>
 </p>
 
-- Prompt tùy chỉnh nâng cao: Cho phép giảng viên định nghĩa yêu cầu chi tiết để AI tạo bộ đề kiểm tra bám sát mục tiêu giảng dạy. Chức năng này giúp điều chỉnh sâu hơn về nội dung và mức độ khó của câu hỏi, bao gồm:
+### 7.1. Cảnh báo bảo mật
 
-  - Thiết lập đầu ra: Xác định rõ mức độ khó và tiêu chí chấm điểm.
-  - Tập trung vào chủ đề cụ thể: Giới hạn phạm vi sinh câu hỏi xoay quanh một nội dung, bài học, kỹ năng hoặc năng lực nhất định.
-  - Điều chỉnh ngôn ngữ và phong cách: Chỉ định ngôn ngữ tạo câu hỏi, giọng văn, mức độ học thuật, hoặc yêu cầu về cấu trúc trình bày.
-  - Kết hợp nhiều điều kiện: Có thể đồng thời áp dụng giới hạn về chủ đề, yêu cầu về ngôn ngữ, định dạng và tiêu chí đánh giá.
+Chỉ quản trị viên xem được mục này. Hệ thống tự quét và ghi lại các hành vi bất thường. Số cảnh báo **chưa xử lý** hiện ở nhãn đỏ cạnh tiêu đề.
 
- ![Giao diện Cấu hình nâng cao bài kiểm tra](/img/Admin_img/Ad_cauhinhkiemtranangcao.png)
+**12 loại cảnh báo:**
+
+| Loại | Loại |
+|---|---|
+| Spam gọi API | Dò mật khẩu đăng nhập |
+| Bị chặn 429 liên tục | Gọi API trái quyền liên tục |
+| Tự tạo API key | Dò tài nguyên (404 liên tục) |
+| Tạo model bất thường | Tài khoản đăng nhập nhiều IP |
+| Tạo tài khoản hàng loạt | Thao tác quản trị nhạy cảm |
+| Bắt đầu thi bất thường | Tài khoản còn mật khẩu mặc định |
+
+Bảng gồm: **Thời điểm xảy ra · Loại · Đối tượng** (email, vai trò) **· Mô tả · Trạng thái · Thao tác**.
+
+- Lọc theo loại cảnh báo và trạng thái: **Chưa xử lý** (mặc định), **Đã xử lý**, **Bỏ qua**, **Tất cả trạng thái**.
+- Thao tác trên từng dòng: **xem chi tiết** hoặc **đánh dấu đã xử lý**.
+- Nút **Quét & tải lại**: chạy quét ngay thay vì đợi lần quét tự động.
+- Nút **Cài đặt mail**: chọn quản trị viên nhận email khi có cảnh báo mới.
+
+![Cảnh báo bảo mật](/img/Admin_img/v2_canhbao_baomat.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện Cấu hình nâng cao bài kiểm tra.</em>
+  <em>Cảnh báo bảo mật (email và IP đã được làm mờ).</em>
 </p>
 
-  - *Ví dụ minh họa từ giao diện*: Giảng viên nhập yêu cầu ngôn ngữ đầu ra của bộ đề kiểm tra: `Nội dung câu hỏi bằng tiếng Đức.`
-  - Khi lưu cấu hình, hệ thống sẽ:
-      - Tự động tạo các câu hỏi trắc nghiệm đúng số lượng và định dạng đã cấu hình.
-      - Sinh toàn bộ nội dung câu hỏi, lựa chọn đáp án và đáp án đúng bằng tiếng Đức.
-      - Giữ nguyên cấu trúc bộ đề và chấm điểm theo thông số đã thiết lập trước.
+:::tip
+Loại **Tài khoản còn mật khẩu mặc định** nên được xử lý sớm: nhắc người dùng đổi mật khẩu qua menu tài khoản → **Đổi mật khẩu**.
+:::
 
- ![Giao diện Ví dụ minh họa](/img/Admin_img/Ad_chinhsuade.png)
+## 8. Phân tích
+
+Màn hình **Phân tích tổng quan** có 5 thẻ: **Khoa**, **Ngành**, **CTĐT**, **Lớp**, **Báo cáo**. Mỗi thẻ là một bảng biểu đồ, ví dụ thẻ Khoa có: số sinh viên, số chuyên ngành, số trợ giảng theo từng khoa và top sinh viên hoạt động tích cực nhất.
+
+- Dùng các ô lọc phía trên biểu đồ để thu hẹp dữ liệu.
+- Nút **…** trên từng biểu đồ để xem chi tiết hoặc tải dữ liệu.
+
+![Phân tích tổng quan, thẻ Khoa](/img/Admin_img/v2_phantich.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện Ví dụ minh họa.</em>
+  <em>Phân tích tổng quan, thẻ Khoa (tên và email sinh viên đã được làm mờ).</em>
 </p>
 
-    - Làm bài kiểm tra (đánh giá hoạt động).
-    - Xem lịch sử làm bài của Sinh viên.
+## 9. Nhập dữ liệu từ IU
 
-     ![Giao diện cấu hình bài kiểm tra](/img/gif-new/xembaitap.gif)
+Đồng bộ danh mục từ hệ thống quản lý đào tạo IU. Có 4 thẻ: **Khoa**, **Chuyên ngành**, **CTĐT**, **Học phần**.
 
-    <p style={{ textAlign: 'center' }}>
-      <em>Giao diện Lịch sử làm bài.</em>
-    </p>
+Mỗi thẻ hiện danh sách lấy từ IU, kèm cột **Trạng thái**:
 
-### 5.2. Học liệu
-- Xem danh sách: Admin có thể xem các Học liệu có trong hệ thống.
+| Trạng thái | Nghĩa |
+|---|---|
+| **Đã tồn tại** | Đã có trong hệ thống. Bấm **Sửa** để cập nhật thông tin |
+| **Chưa đồng bộ** | Chưa có. Tick ô đầu dòng để chọn |
 
-![Danh sách Học liệu](/img/Admin_img/Ad_hoclieu.png)
+**Cách đồng bộ:**
+
+1. Bấm **Tải lại** để lấy dữ liệu mới nhất từ IU.
+2. Tick các dòng **Chưa đồng bộ** cần đưa vào, chọn thêm thông tin còn thiếu (ví dụ trưởng khoa).
+3. Bấm **Cập nhật**.
+
+Dòng tóm tắt phía trên cho biết tổng số, số đã tồn tại, số đang chọn và số đang sửa.
+
+![Nhập dữ liệu từ IU, thẻ Khoa](/img/Admin_img/v2_nhapdulieu.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện quản trị danh sách Học liệu.</em>
+  <em>Nhập dữ liệu từ IU, thẻ Khoa.</em>
 </p>
 
-- Tạo mới: Quản trị viên có thể tạo các Học liệu mới trong hệ thống.
-- Chỉnh sửa thông tin: Thay đổi thông tin cơ bản bao gồm: Tên Học liệu, mô tả Học liệu, file Học liệu.
-- Tìm kiếm thông tin: Tìm kiếm thông tin Học liệu theo tên.
+:::caution
+Bấm **Cập nhật** sẽ ghi thẳng vào danh mục đang dùng. Kiểm tra kỹ các dòng đã chọn trước khi bấm.
+:::
 
-### 5.3. Phân tích
+## 10. Cấu hình AI
 
-- Giao diện **Phân tích học phần** cung cấp các báo cáo trực quan giúp quản trị viên hoặc giảng viên đánh giá kết quả học tập và tiến độ của sinh viên đối với từng học phần.
+Có 4 thẻ.
 
-![Giao diện Phân tích học phần](/img/Admin_img/Ad_phantich.png)
+### 10.1. Cài đặt
+
+- **Chatbot AI CMC University**: công tắc bật/tắt chatbot hỗ trợ cho mọi người dùng đã đăng nhập.
+- **Model GPT cho gen / chấm AI**: chọn model cho từng việc:
+
+| Việc | Ghi chú |
+|---|---|
+| **Bài giảng AI** | Sinh nội dung slide và câu hỏi theo slide |
+| **Tạo đề bài tập AI** | Sinh đề kiểm tra từ tài liệu |
+| **Chấm đề & chấm FIB** | Chấm bài kiểm tra và câu điền khuyết |
+| **Giáo trình AI (Tài liệu HT)** | Lập dàn ý, sinh chương tương tác |
+
+- **Thêm model mới**: nhập tên model (ví dụ `gpt-4.1-mini`), bấm **Thêm model**. Model mới sẽ có trong các ô chọn ở trên.
+- Bấm **Lưu cấu hình model** để áp dụng.
+
+![Cấu hình AI, thẻ Cài đặt](/img/Admin_img/v2_cauhinhai.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện Phân tích học phần.</em>
+  <em>Cấu hình AI, thẻ Cài đặt.</em>
 </p>
 
-#### 5.3.1. Bộ lọc và tìm kiếm
-- **Mã phân tích**: Cho phép chọn mã phân tích cụ thể.
-- **Nhóm**: Lọc theo nhóm sinh viên.
-- **Mã học phần**: Lọc theo học phần.
-- **Lớp**: Lọc dữ liệu theo từng lớp học.
-- **Trợ giảng**: Lọc dữ liệu theo trợ giảng AI được gán cho học phần.
+### 10.2. Báo cáo token AI
 
-#### 5.3.2. Biểu đồ phân bổ điểm
-- Biểu đồ đường thể hiện **phân bố điểm của sinh viên** theo thang điểm 1–10.
-- Trục ngang: Thang điểm.
-- Trục dọc: Số lượng sinh viên đạt mức điểm tương ứng.
-- Giúp đánh giá tổng quan mức độ phân hóa điểm số.
+Thống kê lượng token và chi phí ước tính theo khoảng thời gian (7 ngày, 30 ngày, 90 ngày, tháng này, tháng trước, tùy chọn). Có các thẻ **Tổng quan**, **Xu hướng theo ngày**, **Người dùng**; bảng chi tiết theo model và theo tính năng; mục **Nhận xét nhanh** chỉ ra điểm bất thường. Bấm **Xuất Excel** để tải báo cáo.
 
-#### 5.3.3. Tiến độ học theo trợ giảng
-- Biểu đồ thanh ngang thể hiện phần trăm hoàn thành các chương hoặc nội dung của học phần.
-- Các mục bao gồm: Các trợ giảng có trong Học phần
-- Màu đậm thể hiện tỷ lệ hoàn thành, màu xám thể hiện phần chưa hoàn thành.
+### 10.3. Giá model
 
-#### 5.3.4. Tỷ lệ sinh viên làm bài
-- Biểu đồ thanh thể hiện tỷ lệ **Đã làm** và **Chưa làm** bài tập/kiểm tra theo từng lớp.
-- Màu xanh lá: Đã làm.
-- Màu xám: Chưa làm.
+Bảng giá token vào và token ra (USD / 1 triệu token) của từng model, dùng để tính chi phí trong báo cáo.
 
-#### 5.3.5. Điểm trung bình các lớp
-- Biểu đồ cột thể hiện **điểm trung bình** của từng lớp trong học phần.
-- Giúp so sánh kết quả học tập giữa các lớp.
+- **Thêm model**: thêm một dòng giá mới.
+- **Điền giá trống từ OpenRouter**: tự điền giá cho các model chưa có giá.
+- Sửa giá trực tiếp trong bảng rồi bấm **Lưu**.
 
-## 6. Quản lý Lớp học
-- Xem danh sách: Admin có thể xem các Lớp học có trong hệ thống.
-
-![Danh sách Lớp](/img/Admin_img/Ad_dslophoc.png)
+![Cấu hình AI, thẻ Giá model](/img/Admin_img/v2_gia_model.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện quản trị danh sách Lớp.</em>
+  <em>Cấu hình AI, thẻ Giá model.</em>
 </p>
 
-- Tạo mới: Quản trị viên có thể tạo các Lớp học mới trong hệ thống.
-- Chỉnh sửa thông tin: Thay đổi thông tin bao gồm: Tên lớp học, giáo viên, mô tả.
-- Tìm kiếm thông tin: Tìm kiếm thông tin Lớp theo tên.
+### 10.4. Giới hạn token
 
-<!-- ![Tạo mới Lớp](/img/png/taomoi_lop.png) -->
+Đặt hạn mức sử dụng AI:
 
-<!-- <p style={{ textAlign: 'center' }}>
-  <em>Giao diện tạo mới, chỉnh sửa thông tin Lớp.</em>
-</p> -->
+- **Hạn mức chung (mọi người dùng)**: bấm **Thêm hạn mức chung**, chọn chức năng, chu kỳ, hạn mức token.
+- **Hạn mức riêng từng người**: bấm **Thêm cho một người** để đặt hạn mức khác cho một tài khoản cụ thể.
 
-- Phân tích: Admin có thể xem báo cáo chi tiết về tiến độ và kết quả học tập của từng lớp.
-- Thành viên: Xem thông tin các sinh viên thuộc lớp học có trong hệ thống. Quản trị viên có thể thêm sinh viên vào Lớp học. Tìm kiếm thông tin sinh viên trong lớp học theo tên.
+Khi chưa đặt hạn mức nào, mọi người dùng AI không giới hạn.
 
-![Danh sách sinh viên trong lớp học](/img/Admin_img/Ad_thanhvienlop.png)
+![Cấu hình AI, thẻ Giới hạn token](/img/Admin_img/v2_gioihan_token.png)
 
 <p style={{ textAlign: 'center' }}>
-  <em>Giao diện quản trị danh sách sinh viên trong lớp học.</em>
-</p>
-
-## 7. Quản lý Người dùng
-
-- Xem danh sách: Admin có thể xem tất cả Người dùng có trong hệ thống.
-
-![Danh sách Người dùng](/img/Admin_img/Ad_nguoidung.png)
-
-<p style={{ textAlign: 'center' }}>
-  <em>Giao diện quản trị danh sách người dùng trong hệ thống.</em>
-</p>
-
-- Tạo mới: Quản trị viên có thể tạo Người dùng mới trong hệ thống.
-- Chỉnh sửa thông tin: Thay đổi thông tin phân loại người dùng theo vai trò.
-- Tìm kiếm thông tin: Tìm kiếm thông tin người dùng theo tên, email, lọc theo vai trò.
-
-![Tạo mới Người dùng](/img/Admin_img/Ad_nhapexcel.png)
-
-<p style={{ textAlign: 'center' }}>
-  <em>Giao diện thêm người dùng bằng Excel trong hệ thống.</em>
+  <em>Cấu hình AI, thẻ Giới hạn token.</em>
 </p>
