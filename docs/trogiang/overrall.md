@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Tổng quan
 
-**AI-Native Learning Ecosystem (Trợ giảng AI)** là hệ thống học tập có AI hỗ trợ của Trường Đại học CMC. Hệ thống đóng vai một "giảng viên ảo": sinh viên tự học theo từng học phần qua bài giảng AI, tài liệu học tập tương tác, bài giảng Blended, bài tập AI chấm tự động và bài tập do giảng viên ra đề. Sinh viên có thể hỏi AI bất cứ lúc nào. Giảng viên dùng hệ thống để soạn nội dung, giao deadline, theo dõi tiến độ và chấm điểm.
+**AI-Native Learning Ecosystem** (tên cũ: *Trợ giảng AI*) là hệ thống học tập có AI hỗ trợ của Trường Đại học CMC. Hệ thống đóng vai một "giảng viên ảo": sinh viên tự học theo từng học phần qua bài giảng AI, tài liệu học tập tương tác, bài giảng Blended, bài tập AI chấm tự động và bài tập do giảng viên ra đề. Sinh viên có thể hỏi AI bất cứ lúc nào. Giảng viên dùng hệ thống để soạn nội dung, giao deadline, theo dõi tiến độ và chấm điểm.
 
 Hệ thống chạy tại: **[edux.cmcu.edu.vn](https://edux.cmcu.edu.vn)**
 

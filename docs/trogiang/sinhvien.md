@@ -7,10 +7,10 @@ import GoalBox from '@site/src/components/GoalBox';
 # Chức năng của Sinh viên
 
 <GoalBox>
-Hệ thống Trợ giảng AI **đồng hành cùng sinh viên trước, trong và sau mỗi buổi học**:
+Hệ thống AI-Native Learning Ecosystem **đồng hành cùng sinh viên trước, trong và sau mỗi buổi học**:
   - Học bài theo nhiều cách: **bài giảng AI** có giải thích từng slide, **tài liệu học tập tương tác**, **bài giảng Blended**.
   - **Làm bài kiểm tra AI** (trắc nghiệm, điền từ, tự luận, đúng/sai) và nhận ngay **phân tích điểm mạnh, điểm yếu, gợi ý cải thiện**.
-  - **Hỏi Trợ giảng AI** bất cứ lúc nào, theo từng slide hoặc theo cả bài.
+  - **Hỏi AI** bất cứ lúc nào, theo từng slide hoặc theo cả bài.
   - **Trả lời câu hỏi trên lớp** bằng điện thoại, xem điểm, nhận thông báo và gửi phản hồi cho giảng viên.
 </GoalBox>
 

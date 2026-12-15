@@ -34,7 +34,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={`${siteConfig.title}`}
-      description="Trợ Giảng AI">
+      description="AI-Native Learning Ecosystem">
       <HomepageHeader />
       <main>
         <HomepageFeatures />

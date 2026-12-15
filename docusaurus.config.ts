@@ -9,7 +9,7 @@ const config: Config = {
   // tagline: ' Hệ thống được thiết kế để hỗ trợ quản lý và tổ chức việc học tập trực tuyến một cách hiệu quả.',
   // favicon: 'img/favicon.ico',
 
-  title: 'Trợ giảng AI',
+  title: 'AI-Native Learning Ecosystem',
   tagline: 'Như một "giảng viên ảo", hệ thống hỗ trợ sinh viên tự học theo học phần, luyện tập qua bài tập và bài kiểm tra, đồng thời trả lời thắc mắc và gợi ý nội dung trọng tâm.',
   favicon: 'img/ico/bot.ico',
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -76,9 +76,9 @@ const config: Config = {
     // Replace with your project's social card
     image: 'img/ico/logo2.ico',
     navbar: {
-      title: 'Trợ giảng AI',
+      title: 'AI-Native Learning Ecosystem',
       logo: {
-        alt: 'Tro giang AI Logo',
+        alt: 'AI-Native Learning Ecosystem Logo',
         src: 'img/ico/logo2.ico',
       },
       items: [
@@ -139,7 +139,7 @@ const config: Config = {
           // ],
         // },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Trợ giảng AI.`,
+      copyright: `Copyright © ${new Date().getFullYear()} AI-Native Learning Ecosystem.`,
     },
     prism: {
       theme: prismThemes.github,

@@ -6,7 +6,7 @@ sidebar_position: 3
 import GoalBox from '@site/src/components/GoalBox';
 
 <GoalBox>
-Hệ thống Trợ giảng AI được thiết kế để **hỗ trợ Giảng viên nâng cao hiệu quả giảng dạy mà không tăng thêm gánh nặng thao tác**, với các chức năng thiết thực như:
+Hệ thống AI-Native Learning Ecosystem được thiết kế để **hỗ trợ Giảng viên nâng cao hiệu quả giảng dạy mà không tăng thêm gánh nặng thao tác**, với các chức năng thiết thực như:
   - **Soạn nội dung nhanh với AI:** tải slide lên là có bài giảng AI kèm câu hỏi; tải tài liệu lên là có giáo trình tương tác; AI sinh đề kiểm tra và chấm tự động.
   - **Tổ chức dạy học linh hoạt:** giao bài học trước để sinh viên tự học, thời gian trên lớp tập trung giải đáp, thảo luận, luyện tập nâng cao. Hỗ trợ cả bài giảng Blended xuất từ iSpring.
   - **Tương tác ngay tại lớp:** gọi cả lớp trả lời câu hỏi trên điện thoại, chấm và thống kê tức thì.

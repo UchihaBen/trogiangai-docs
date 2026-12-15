@@ -28,7 +28,7 @@ const FeatureList: FeatureItem[] = [
     Svg: require('@site/static/img/svg/SV.svg').default,
     description: (
       <>
-        Trợ giảng AI phân tích dữ liệu học tập để đưa ra gợi ý, phản hồi và điều chỉnh nội dung giảng dạy phù hợp với từng sinh viên, giúp cá nhân hóa quá trình học tập.
+        AI-Native Learning Ecosystem phân tích dữ liệu học tập để đưa ra gợi ý, phản hồi và điều chỉnh nội dung giảng dạy phù hợp với từng sinh viên, giúp cá nhân hóa quá trình học tập.
       </>
     ),
     link: '/docs/trogiang/sinhvien',
@@ -38,7 +38,7 @@ const FeatureList: FeatureItem[] = [
     Svg: require('@site/static/img/svg/AI.svg').default,
     description: (
       <>
-        Ứng dụng trí tuệ nhân tạo trong xử lý ngôn ngữ, phân tích dữ liệu và hỗ trợ ra quyết định, Trợ giảng AI mang đến một trải nghiệm học tập và giảng dạy hiệu quả, thông minh và linh hoạt.
+        Ứng dụng trí tuệ nhân tạo trong xử lý ngôn ngữ, phân tích dữ liệu và hỗ trợ ra quyết định, AI-Native Learning Ecosystem mang đến một trải nghiệm học tập và giảng dạy hiệu quả, thông minh và linh hoạt.
       </>
     ),
     link: '/docs/trogiang/admin',
